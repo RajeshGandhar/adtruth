@@ -1,3 +1,5 @@
+# The versions the published results were made with, on Python 3.13.18.
+# For normal use: pip install -e ".[dev]"
 anthropic==2.25.0
 gymnasium==1.4.0
 matplotlib==3.11.2

@@ -31,6 +31,8 @@ Then open `web/index.html` in a browser. It needs no server. It replays one run 
 
 The acceptance run is `python verify.py`, followed by `python -m adtruth.report` to redraw the chart and refresh the numbers in this file.
 
+`requirements-lock.txt` lists the package versions the published results were made with, on Python 3.13. On Python 3.11 pip installs an older numpy, and the baseline episodes still came out identical there.
+
 ## What was checked
 
 <!-- checks:start -->

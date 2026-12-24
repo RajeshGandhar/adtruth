@@ -1,0 +1,78 @@
+{
+ "ok": true,
+ "runs": [
+  {
+   "scenario": "bakery_300",
+   "build_world_seconds": 0.066,
+   "thirty_days_seconds": 0.058,
+   "total_seconds": 0.125
+  },
+  {
+   "scenario": "salon_500",
+   "build_world_seconds": 0.064,
+   "thirty_days_seconds": 0.061,
+   "total_seconds": 0.124
+  },
+  {
+   "scenario": "newcafe_700",
+   "build_world_seconds": 0.087,
+   "thirty_days_seconds": 0.071,
+   "total_seconds": 0.158
+  },
+  {
+   "scenario": "clinic_800",
+   "build_world_seconds": 0.103,
+   "thirty_days_seconds": 0.087,
+   "total_seconds": 0.19
+  },
+  {
+   "scenario": "restaurant_1000",
+   "build_world_seconds": 0.123,
+   "thirty_days_seconds": 0.102,
+   "total_seconds": 0.225
+  },
+  {
+   "scenario": "coaching_1200",
+   "build_world_seconds": 0.141,
+   "thirty_days_seconds": 0.112,
+   "total_seconds": 0.253
+  },
+  {
+   "scenario": "boutique_1500",
+   "build_world_seconds": 0.19,
+   "thirty_days_seconds": 0.146,
+   "total_seconds": 0.336
+  },
+  {
+   "scenario": "gym_2000",
+   "build_world_seconds": 0.239,
+   "thirty_days_seconds": 0.179,
+   "total_seconds": 0.418
+  },
+  {
+   "scenario": "showroom_2500",
+   "build_world_seconds": 0.292,
+   "thirty_days_seconds": 0.213,
+   "total_seconds": 0.504
+  },
+  {
+   "scenario": "d2c_3000",
+   "build_world_seconds": 0.339,
+   "thirty_days_seconds": 0.274,
+   "total_seconds": 0.613
+  },
+  {
+   "scenario": "sweets_5000",
+   "build_world_seconds": 0.409,
+   "thirty_days_seconds": 0.329,
+   "total_seconds": 0.739
+  },
+  {
+   "scenario": "d2c_5000",
+   "build_world_seconds": 0.386,
+   "thirty_days_seconds": 0.364,
+   "total_seconds": 0.751
+  }
+ ],
+ "measured": "slowest scenario (d2c_5000, five campaigns): 0.75 s including 0.39 s to build the world; limit 10 s"
+}

@@ -1,0 +1,900 @@
+{
+ "meta": {
+  "scenarios": [
+   "bakery_300",
+   "salon_500",
+   "newcafe_700",
+   "clinic_800",
+   "restaurant_1000"
+  ],
+  "seeds_per_scenario": 1,
+  "salt": "adtruth-v1-public",
+  "command": "python -m adtruth.evaluate",
+  "seconds": 5.3
+ },
+ "summary": {
+  "by_scenario": {
+   "bakery_300": {
+    "even_split": {
+     "episodes": 1,
+     "profit_mean": -1906.858740179855,
+     "profit_sd": 0.0,
+     "spend_mean": 8982.44454575928,
+     "platform_roas": 4.454422979977444,
+     "true_iroas": 1.7504727062102472,
+     "claimed_revenue_mean": 40011.60740100319,
+     "true_revenue_mean": 15723.52401239872,
+     "credit_gap_revenue_mean": 24288.083388604467,
+     "regret_mean": 4072.999821579334
+    },
+    "chase_roas": {
+     "episodes": 1,
+     "profit_mean": -2192.0527226918207,
+     "profit_sd": 0.0,
+     "spend_mean": 5850.108832740649,
+     "platform_roas": 5.672417195905471,
+     "true_iroas": 1.3895491195636471,
+     "claimed_revenue_mean": 33184.257940756535,
+     "true_revenue_mean": 8129.013577886284,
+     "credit_gap_revenue_mean": 25055.244362870253,
+     "regret_mean": 4358.193804091299
+    },
+    "ts_platform": {
+     "episodes": 1,
+     "profit_mean": -1926.8887011123934,
+     "profit_sd": 0.0,
+     "spend_mean": 5092.692427087068,
+     "platform_roas": 6.146044164280397,
+     "true_iroas": 1.381414544816483,
+     "claimed_revenue_mean": 31299.912571973444,
+     "true_revenue_mean": 7035.119391054832,
+     "credit_gap_revenue_mean": 24264.793180918612,
+     "regret_mean": 4093.0297825118723
+    },
+    "ts_holdout": {
+     "episodes": 1,
+     "profit_mean": -2930.288301346711,
+     "profit_sd": 0.0,
+     "spend_mean": 7780.490586160957,
+     "platform_roas": 4.376549805409485,
+     "true_iroas": 1.3852889069435141,
+     "claimed_revenue_mean": 34051.70456085306,
+     "true_revenue_mean": 10778.227299587214,
+     "credit_gap_revenue_mean": 23273.47726126585,
+     "regret_mean": 5096.42938274619
+    },
+    "oracle": {
+     "episodes": 1,
+     "profit_mean": 2166.141081399479,
+     "profit_sd": 0.0,
+     "spend_mean": 4197.838868855007,
+     "platform_roas": 3.646728739811095,
+     "true_iroas": 3.368918652918562,
+     "claimed_revenue_mean": 15308.379648149652,
+     "true_revenue_mean": 14142.17766723219,
+     "credit_gap_revenue_mean": 1166.2019809174617
+    },
+    "_ranking": {
+     "by_platform_roas": [
+      "ts_platform",
+      "chase_roas",
+      "even_split",
+      "ts_holdout"
+     ],
+     "by_true_profit": [
+      "even_split",
+      "ts_platform",
+      "chase_roas",
+      "ts_holdout"
+     ],
+     "differs": true,
+     "top_differs": true
+    }
+   },
+   "salon_500": {
+    "even_split": {
+     "episodes": 1,
+     "profit_mean": -50.455207442073515,
+     "profit_sd": 0.0,
+     "spend_mean": 14634.095440377698,
+     "platform_roas": 4.555813254340087,
+     "true_iroas": 1.6609203591653892,
+     "claimed_revenue_mean": 66670.20597255055,
+     "true_revenue_mean": 24306.06705489271,
+     "credit_gap_revenue_mean": 42364.138917657845,
+     "regret_mean": 7609.929594974023
+    },
+    "chase_roas": {
+     "episodes": 1,
+     "profit_mean": -483.58178011542896,
+     "profit_sd": 0.0,
+     "spend_mean": 8256.044449083003,
+     "platform_roas": 6.5720986367362535,
+     "true_iroas": 1.5690449013653385,
+     "claimed_revenue_mean": 54259.53846865232,
+     "true_revenue_mean": 12954.104448279291,
+     "credit_gap_revenue_mean": 41305.434020373024,
+     "regret_mean": 8043.056167647378
+    },
+    "ts_platform": {
+     "episodes": 1,
+     "profit_mean": -190.49422487138872,
+     "profit_sd": 0.0,
+     "spend_mean": 5952.825289633203,
+     "platform_roas": 8.214325010526471,
+     "true_iroas": 1.6133322650442043,
+     "claimed_revenue_mean": 48898.4416599285,
+     "true_revenue_mean": 9603.885107936358,
+     "credit_gap_revenue_mean": 39294.556551992144,
+     "regret_mean": 7749.968612403338
+    },
+    "ts_holdout": {
+     "episodes": 1,
+     "profit_mean": -3857.638065307605,
+     "profit_sd": 0.0,
+     "spend_mean": 13680.10416912046,
+     "platform_roas": 3.9018862593118553,
+     "true_iroas": 1.1966851010273136,
+     "claimed_revenue_mean": 53378.210483445946,
+     "true_revenue_mean": 16370.776839688091,
+     "credit_gap_revenue_mean": 37007.43364375785,
+     "regret_mean": 11417.112452839554
+    },
+    "oracle": {
+     "episodes": 1,
+     "profit_mean": 7559.474387531949,
+     "profit_sd": 0.0,
+     "spend_mean": 5997.746739974671,
+     "platform_roas": 5.980085216741755,
+     "true_iroas": 3.7673095456411003,
+     "claimed_revenue_mean": 35867.036613483586,
+     "true_revenue_mean": 22595.36854584437,
+     "credit_gap_revenue_mean": 13271.668067639217
+    },
+    "_ranking": {
+     "by_platform_roas": [
+      "ts_platform",
+      "chase_roas",
+      "even_split",
+      "ts_holdout"
+     ],
+     "by_true_profit": [
+      "even_split",
+      "ts_platform",
+      "chase_roas",
+      "ts_holdout"
+     ],
+     "differs": true,
+     "top_differs": true
+    }
+   },
+   "newcafe_700": {
+    "even_split": {
+     "episodes": 1,
+     "profit_mean": 806.0579648937237,
+     "profit_sd": 0.0,
+     "spend_mean": 16433.11501046928,
+     "platform_roas": 1.407828326255099,
+     "true_iroas": 2.0981016641556023,
+     "claimed_revenue_mean": 23135.00480034651,
+     "true_revenue_mean": 34478.345950726005,
+     "credit_gap_revenue_mean": -11343.341150379496,
+     "regret_mean": 8546.153817096412
+    },
+    "chase_roas": {
+     "episodes": 1,
+     "profit_mean": -128.9814235862941,
+     "profit_sd": 0.0,
+     "spend_mean": 6977.6082804306425,
+     "platform_roas": 1.9305198122730185,
+     "true_iroas": 1.963029904115416,
+     "claimed_revenue_mean": 13470.411027651624,
+     "true_revenue_mean": 13697.253713688697,
+     "credit_gap_revenue_mean": -226.84268603707278,
+     "regret_mean": 9481.19320557643
+    },
+    "ts_platform": {
+     "episodes": 1,
+     "profit_mean": -75.57898350329197,
+     "profit_sd": 0.0,
+     "spend_mean": 8486.08721227041,
+     "platform_roas": 1.7789986861967926,
+     "true_iroas": 1.982187554378652,
+     "claimed_revenue_mean": 15096.738001580461,
+     "true_revenue_mean": 16821.016457534235,
+     "credit_gap_revenue_mean": -1724.278455953774,
+     "regret_mean": 9427.790765493428
+    },
+    "ts_holdout": {
+     "episodes": 1,
+     "profit_mean": 565.3488131151462,
+     "profit_sd": 0.0,
+     "spend_mean": 13183.478482268223,
+     "platform_roas": 1.5072344027067726,
+     "true_iroas": 2.085766258711696,
+     "claimed_revenue_mean": 19870.592315819133,
+     "true_revenue_mean": 27497.65459076674,
+     "credit_gap_revenue_mean": -7627.062274947606,
+     "regret_mean": 8786.86296887499
+    },
+    "oracle": {
+     "episodes": 1,
+     "profit_mean": 9352.211781990136,
+     "profit_sd": 0.0,
+     "spend_mean": 12937.719888134998,
+     "platform_roas": 1.3361310714891708,
+     "true_iroas": 3.445727974148972,
+     "claimed_revenue_mean": 17286.489536760568,
+     "true_revenue_mean": 44579.86334025027,
+     "credit_gap_revenue_mean": -27293.3738034897
+    },
+    "_ranking": {
+     "by_platform_roas": [
+      "chase_roas",
+      "ts_platform",
+      "ts_holdout",
+      "even_split"
+     ],
+     "by_true_profit": [
+      "even_split",
+      "ts_holdout",
+      "ts_platform",
+      "chase_roas"
+     ],
+     "differs": true,
+     "top_differs": true
+    }
+   },
+   "clinic_800": {
+    "even_split": {
+     "episodes": 1,
+     "profit_mean": -12616.284790461365,
+     "profit_sd": 0.0,
+     "spend_mean": 23268.68346639332,
+     "platform_roas": 4.289745431813491,
+     "true_iroas": 0.9155996033309822,
+     "claimed_revenue_mean": 99816.72860427483,
+     "true_revenue_mean": 21304.79735186391,
+     "credit_gap_revenue_mean": 78511.93125241093,
+     "regret_mean": 24284.911719973403
+    },
+    "chase_roas": {
+     "episodes": 1,
+     "profit_mean": -4790.413690505911,
+     "profit_sd": 0.0,
+     "spend_mean": 14798.586581990861,
+     "platform_roas": 6.061979693171443,
+     "true_iroas": 1.3525849696570882,
+     "claimed_revenue_mean": 89708.731347668,
+     "true_revenue_mean": 20016.3457829699,
+     "credit_gap_revenue_mean": 69692.3855646981,
+     "regret_mean": 16459.04062001795
+    },
+    "ts_platform": {
+     "episodes": 1,
+     "profit_mean": -5019.969608820545,
+     "profit_sd": 0.0,
+     "spend_mean": 12072.612023528323,
+     "platform_roas": 6.881639320363821,
+     "true_iroas": 1.1683705897220715,
+     "claimed_revenue_mean": 83079.36160060954,
+     "true_revenue_mean": 14105.284829415557,
+     "credit_gap_revenue_mean": 68974.07677119398,
+     "regret_mean": 16688.596538332582
+    },
+    "ts_holdout": {
+     "episodes": 1,
+     "profit_mean": -7947.391848994908,
+     "profit_sd": 0.0,
+     "spend_mean": 20740.281341494585,
+     "platform_roas": 4.614110593392718,
+     "true_iroas": 1.233627382566431,
+     "claimed_revenue_mean": 95697.9518477355,
+     "true_revenue_mean": 25585.778984999353,
+     "credit_gap_revenue_mean": 70112.17286273614,
+     "regret_mean": 19616.018778506943
+    },
+    "oracle": {
+     "episodes": 1,
+     "profit_mean": 11668.626929512036,
+     "profit_sd": 0.0,
+     "spend_mean": 14398.981795854415,
+     "platform_roas": 4.570859279292504,
+     "true_iroas": 3.6207572306080045,
+     "claimed_revenue_mean": 65815.719553945,
+     "true_revenue_mean": 52135.217450732904,
+     "credit_gap_revenue_mean": 13680.5021032121
+    },
+    "_ranking": {
+     "by_platform_roas": [
+      "ts_platform",
+      "chase_roas",
+      "ts_holdout",
+      "even_split"
+     ],
+     "by_true_profit": [
+      "chase_roas",
+      "ts_platform",
+      "ts_holdout",
+      "even_split"
+     ],
+     "differs": true,
+     "top_differs": true
+    }
+   },
+   "restaurant_1000": {
+    "even_split": {
+     "episodes": 1,
+     "profit_mean": 20836.531490835583,
+     "profit_sd": 0.0,
+     "spend_mean": 29272.521570245855,
+     "platform_roas": 6.623491821482049,
+     "true_iroas": 4.890891366775371,
+     "claimed_revenue_mean": 193886.3072146803,
+     "true_revenue_mean": 143168.72303166127,
+     "credit_gap_revenue_mean": 50717.58418301903,
+     "regret_mean": 4469.097877869386
+    },
+    "chase_roas": {
+     "episodes": 1,
+     "profit_mean": 12466.727785247116,
+     "profit_sd": 0.0,
+     "spend_mean": 24529.535811678157,
+     "platform_roas": 7.298100387225075,
+     "true_iroas": 4.3092380992633945,
+     "claimed_revenue_mean": 179019.0148056597,
+     "true_revenue_mean": 105703.61027692935,
+     "credit_gap_revenue_mean": 73315.40452873036,
+     "regret_mean": 12838.901583457853
+    },
+    "ts_platform": {
+     "episodes": 1,
+     "profit_mean": 4124.809342184744,
+     "profit_sd": 0.0,
+     "spend_mean": 17869.52922981448,
+     "platform_roas": 8.746308017449799,
+     "true_iroas": 3.5166548900304533,
+     "claimed_revenue_mean": 156292.40677077993,
+     "true_revenue_mean": 62840.96734856922,
+     "credit_gap_revenue_mean": 93451.43942221071,
+     "regret_mean": 21180.820026520225
+    },
+    "ts_holdout": {
+     "episodes": 1,
+     "profit_mean": 9707.661544639734,
+     "profit_sd": 0.0,
+     "spend_mean": 21280.657094541744,
+     "platform_roas": 7.076971023793858,
+     "true_iroas": 4.1604943334909175,
+     "claimed_revenue_mean": 150602.59362536512,
+     "true_revenue_mean": 88538.05325480422,
+     "credit_gap_revenue_mean": 62064.54037056089,
+     "regret_mean": 15597.967824065236
+    },
+    "oracle": {
+     "episodes": 1,
+     "profit_mean": 25305.62936870497,
+     "profit_sd": 0.0,
+     "spend_mean": 29998.40240646751,
+     "platform_roas": 5.906007299554063,
+     "true_iroas": 5.2673311470603235,
+     "claimed_revenue_mean": 177170.7835875573,
+     "true_revenue_mean": 158011.51935763567,
+     "credit_gap_revenue_mean": 19159.264229921624
+    },
+    "_ranking": {
+     "by_platform_roas": [
+      "ts_platform",
+      "chase_roas",
+      "ts_holdout",
+      "even_split"
+     ],
+     "by_true_profit": [
+      "even_split",
+      "chase_roas",
+      "ts_holdout",
+      "ts_platform"
+     ],
+     "differs": true,
+     "top_differs": true
+    }
+   }
+  },
+  "scenarios": 5,
+  "ranking_differs_in": 5,
+  "top_baseline_differs_in": 5,
+  "oracle_beats_every_baseline_in": 5,
+  "episodes_where_a_baseline_beat_the_oracle": 0,
+  "oracle_episodes": 5,
+  "baselines_claimed_revenue_total": 1481429.7210213342,
+  "baselines_true_incremental_revenue_total": 678658.5493056519,
+  "claimed_per_true_rupee": 2.1828793323785756
+ },
+ "episodes": [
+  {
+   "scenario": "bakery_300",
+   "seed_index": 0,
+   "policy": "even_split",
+   "spend": 8982.44454575928,
+   "claimed_conversions": 110.0,
+   "claimed_revenue": 40011.60740100319,
+   "platform_roas": 4.454422979977444,
+   "true_incremental_orders": 41,
+   "true_incremental_revenue": 15723.52401239872,
+   "true_iroas": 1.7504727062102472,
+   "true_incremental_profit": -1906.858740179855,
+   "credit_gap_revenue": 24288.083388604467,
+   "organic_orders": 376,
+   "total_orders": 417
+  },
+  {
+   "scenario": "bakery_300",
+   "seed_index": 0,
+   "policy": "chase_roas",
+   "spend": 5850.108832740649,
+   "claimed_conversions": 94.0,
+   "claimed_revenue": 33184.257940756535,
+   "platform_roas": 5.672417195905471,
+   "true_incremental_orders": 21,
+   "true_incremental_revenue": 8129.013577886284,
+   "true_iroas": 1.3895491195636471,
+   "true_incremental_profit": -2192.0527226918207,
+   "credit_gap_revenue": 25055.244362870253,
+   "organic_orders": 376,
+   "total_orders": 397
+  },
+  {
+   "scenario": "bakery_300",
+   "seed_index": 0,
+   "policy": "ts_platform",
+   "spend": 5092.692427087068,
+   "claimed_conversions": 88.0,
+   "claimed_revenue": 31299.912571973444,
+   "platform_roas": 6.146044164280397,
+   "true_incremental_orders": 18,
+   "true_incremental_revenue": 7035.119391054832,
+   "true_iroas": 1.381414544816483,
+   "true_incremental_profit": -1926.8887011123934,
+   "credit_gap_revenue": 24264.793180918612,
+   "organic_orders": 376,
+   "total_orders": 394
+  },
+  {
+   "scenario": "bakery_300",
+   "seed_index": 0,
+   "policy": "ts_holdout",
+   "spend": 7780.490586160957,
+   "claimed_conversions": 94.0,
+   "claimed_revenue": 34051.70456085306,
+   "platform_roas": 4.376549805409485,
+   "true_incremental_orders": 28,
+   "true_incremental_revenue": 10778.227299587214,
+   "true_iroas": 1.3852889069435141,
+   "true_incremental_profit": -2930.288301346711,
+   "credit_gap_revenue": 23273.47726126585,
+   "organic_orders": 376,
+   "total_orders": 404
+  },
+  {
+   "scenario": "bakery_300",
+   "seed_index": 0,
+   "policy": "oracle",
+   "spend": 4197.838868855007,
+   "claimed_conversions": 43.0,
+   "claimed_revenue": 15308.379648149652,
+   "platform_roas": 3.646728739811095,
+   "true_incremental_orders": 36,
+   "true_incremental_revenue": 14142.17766723219,
+   "true_iroas": 3.368918652918562,
+   "true_incremental_profit": 2166.141081399479,
+   "credit_gap_revenue": 1166.2019809174617,
+   "organic_orders": 376,
+   "total_orders": 412,
+   "oracle_rollouts": 68,
+   "oracle_plan": {
+    "alloc": {
+     "interest": {
+      "optimize": "conversions",
+      "creative": 3,
+      "budget": 105.0
+     }
+    },
+    "phases": [
+     2.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "scenario": "salon_500",
+   "seed_index": 0,
+   "policy": "even_split",
+   "spend": 14634.095440377698,
+   "claimed_conversions": 83.0,
+   "claimed_revenue": 66670.20597255055,
+   "platform_roas": 4.555813254340087,
+   "true_incremental_orders": 31,
+   "true_incremental_revenue": 24306.06705489271,
+   "true_iroas": 1.6609203591653892,
+   "true_incremental_profit": -50.455207442073515,
+   "credit_gap_revenue": 42364.138917657845,
+   "organic_orders": 211,
+   "total_orders": 242
+  },
+  {
+   "scenario": "salon_500",
+   "seed_index": 0,
+   "policy": "chase_roas",
+   "spend": 8256.044449083003,
+   "claimed_conversions": 68.0,
+   "claimed_revenue": 54259.53846865232,
+   "platform_roas": 6.5720986367362535,
+   "true_incremental_orders": 17,
+   "true_incremental_revenue": 12954.104448279291,
+   "true_iroas": 1.5690449013653385,
+   "true_incremental_profit": -483.58178011542896,
+   "credit_gap_revenue": 41305.434020373024,
+   "organic_orders": 211,
+   "total_orders": 228
+  },
+  {
+   "scenario": "salon_500",
+   "seed_index": 0,
+   "policy": "ts_platform",
+   "spend": 5952.825289633203,
+   "claimed_conversions": 62.0,
+   "claimed_revenue": 48898.4416599285,
+   "platform_roas": 8.214325010526471,
+   "true_incremental_orders": 13,
+   "true_incremental_revenue": 9603.885107936358,
+   "true_iroas": 1.6133322650442043,
+   "true_incremental_profit": -190.49422487138872,
+   "credit_gap_revenue": 39294.556551992144,
+   "organic_orders": 211,
+   "total_orders": 224
+  },
+  {
+   "scenario": "salon_500",
+   "seed_index": 0,
+   "policy": "ts_holdout",
+   "spend": 13680.10416912046,
+   "claimed_conversions": 66.0,
+   "claimed_revenue": 53378.210483445946,
+   "platform_roas": 3.9018862593118553,
+   "true_incremental_orders": 22,
+   "true_incremental_revenue": 16370.776839688091,
+   "true_iroas": 1.1966851010273136,
+   "true_incremental_profit": -3857.638065307605,
+   "credit_gap_revenue": 37007.43364375785,
+   "organic_orders": 211,
+   "total_orders": 233
+  },
+  {
+   "scenario": "salon_500",
+   "seed_index": 0,
+   "policy": "oracle",
+   "spend": 5997.746739974671,
+   "claimed_conversions": 42.0,
+   "claimed_revenue": 35867.036613483586,
+   "platform_roas": 5.980085216741755,
+   "true_incremental_orders": 27,
+   "true_incremental_revenue": 22595.36854584437,
+   "true_iroas": 3.7673095456411003,
+   "true_incremental_profit": 7559.474387531949,
+   "credit_gap_revenue": 13271.668067639217,
+   "organic_orders": 211,
+   "total_orders": 238,
+   "oracle_rollouts": 101,
+   "oracle_plan": {
+    "alloc": {
+     "interest": {
+      "optimize": "reach",
+      "creative": 1,
+      "budget": 106.25
+     },
+     "broad": {
+      "optimize": "conversions",
+      "creative": 0,
+      "budget": 93.75
+     }
+    },
+    "phases": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "scenario": "newcafe_700",
+   "seed_index": 0,
+   "policy": "even_split",
+   "spend": 16433.11501046928,
+   "claimed_conversions": 59.0,
+   "claimed_revenue": 23135.00480034651,
+   "platform_roas": 1.407828326255099,
+   "true_incremental_orders": 86,
+   "true_incremental_revenue": 34478.345950726005,
+   "true_iroas": 2.0981016641556023,
+   "true_incremental_profit": 806.0579648937237,
+   "credit_gap_revenue": -11343.341150379496,
+   "organic_orders": 109,
+   "total_orders": 195
+  },
+  {
+   "scenario": "newcafe_700",
+   "seed_index": 0,
+   "policy": "chase_roas",
+   "spend": 6977.6082804306425,
+   "claimed_conversions": 34.0,
+   "claimed_revenue": 13470.411027651624,
+   "platform_roas": 1.9305198122730185,
+   "true_incremental_orders": 34,
+   "true_incremental_revenue": 13697.253713688697,
+   "true_iroas": 1.963029904115416,
+   "true_incremental_profit": -128.9814235862941,
+   "credit_gap_revenue": -226.84268603707278,
+   "organic_orders": 109,
+   "total_orders": 143
+  },
+  {
+   "scenario": "newcafe_700",
+   "seed_index": 0,
+   "policy": "ts_platform",
+   "spend": 8486.08721227041,
+   "claimed_conversions": 37.0,
+   "claimed_revenue": 15096.738001580461,
+   "platform_roas": 1.7789986861967926,
+   "true_incremental_orders": 40,
+   "true_incremental_revenue": 16821.016457534235,
+   "true_iroas": 1.982187554378652,
+   "true_incremental_profit": -75.57898350329197,
+   "credit_gap_revenue": -1724.278455953774,
+   "organic_orders": 109,
+   "total_orders": 149
+  },
+  {
+   "scenario": "newcafe_700",
+   "seed_index": 0,
+   "policy": "ts_holdout",
+   "spend": 13183.478482268223,
+   "claimed_conversions": 50.0,
+   "claimed_revenue": 19870.592315819133,
+   "platform_roas": 1.5072344027067726,
+   "true_incremental_orders": 68,
+   "true_incremental_revenue": 27497.65459076674,
+   "true_iroas": 2.085766258711696,
+   "true_incremental_profit": 565.3488131151462,
+   "credit_gap_revenue": -7627.062274947606,
+   "organic_orders": 109,
+   "total_orders": 177
+  },
+  {
+   "scenario": "newcafe_700",
+   "seed_index": 0,
+   "policy": "oracle",
+   "spend": 12937.719888134998,
+   "claimed_conversions": 45.0,
+   "claimed_revenue": 17286.489536760568,
+   "platform_roas": 1.3361310714891708,
+   "true_incremental_orders": 111,
+   "true_incremental_revenue": 44579.86334025027,
+   "true_iroas": 3.445727974148972,
+   "true_incremental_profit": 9352.211781990136,
+   "credit_gap_revenue": -27293.3738034897,
+   "organic_orders": 109,
+   "total_orders": 220,
+   "oracle_rollouts": 95,
+   "oracle_plan": {
+    "alloc": {
+     "interest": {
+      "optimize": "reach",
+      "creative": 2,
+      "budget": 223.125
+     },
+     "broad": {
+      "optimize": "conversions",
+      "creative": 3,
+      "budget": 208.24999999999997
+     }
+    },
+    "phases": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "scenario": "clinic_800",
+   "seed_index": 0,
+   "policy": "even_split",
+   "spend": 23268.68346639332,
+   "claimed_conversions": 48.0,
+   "claimed_revenue": 99816.72860427483,
+   "platform_roas": 4.289745431813491,
+   "true_incremental_orders": 11,
+   "true_incremental_revenue": 21304.79735186391,
+   "true_iroas": 0.9155996033309822,
+   "true_incremental_profit": -12616.284790461365,
+   "credit_gap_revenue": 78511.93125241093,
+   "organic_orders": 151,
+   "total_orders": 162
+  },
+  {
+   "scenario": "clinic_800",
+   "seed_index": 0,
+   "policy": "chase_roas",
+   "spend": 14798.586581990861,
+   "claimed_conversions": 41.0,
+   "claimed_revenue": 89708.731347668,
+   "platform_roas": 6.061979693171443,
+   "true_incremental_orders": 10,
+   "true_incremental_revenue": 20016.3457829699,
+   "true_iroas": 1.3525849696570882,
+   "true_incremental_profit": -4790.413690505911,
+   "credit_gap_revenue": 69692.3855646981,
+   "organic_orders": 151,
+   "total_orders": 161
+  },
+  {
+   "scenario": "clinic_800",
+   "seed_index": 0,
+   "policy": "ts_platform",
+   "spend": 12072.612023528323,
+   "claimed_conversions": 38.0,
+   "claimed_revenue": 83079.36160060954,
+   "platform_roas": 6.881639320363821,
+   "true_incremental_orders": 7,
+   "true_incremental_revenue": 14105.284829415557,
+   "true_iroas": 1.1683705897220715,
+   "true_incremental_profit": -5019.969608820545,
+   "credit_gap_revenue": 68974.07677119398,
+   "organic_orders": 151,
+   "total_orders": 158
+  },
+  {
+   "scenario": "clinic_800",
+   "seed_index": 0,
+   "policy": "ts_holdout",
+   "spend": 20740.281341494585,
+   "claimed_conversions": 44.0,
+   "claimed_revenue": 95697.9518477355,
+   "platform_roas": 4.614110593392718,
+   "true_incremental_orders": 13,
+   "true_incremental_revenue": 25585.778984999353,
+   "true_iroas": 1.233627382566431,
+   "true_incremental_profit": -7947.391848994908,
+   "credit_gap_revenue": 70112.17286273614,
+   "organic_orders": 151,
+   "total_orders": 164
+  },
+  {
+   "scenario": "clinic_800",
+   "seed_index": 0,
+   "policy": "oracle",
+   "spend": 14398.981795854415,
+   "claimed_conversions": 34.0,
+   "claimed_revenue": 65815.719553945,
+   "platform_roas": 4.570859279292504,
+   "true_incremental_orders": 27,
+   "true_incremental_revenue": 52135.217450732904,
+   "true_iroas": 3.6207572306080045,
+   "true_incremental_profit": 11668.626929512036,
+   "credit_gap_revenue": 13680.5021032121,
+   "organic_orders": 151,
+   "total_orders": 178,
+   "oracle_rollouts": 104,
+   "oracle_plan": {
+    "alloc": {
+     "broad": {
+      "optimize": "conversions",
+      "creative": 3,
+      "budget": 480.0
+     }
+    },
+    "phases": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  },
+  {
+   "scenario": "restaurant_1000",
+   "seed_index": 0,
+   "policy": "even_split",
+   "spend": 29272.521570245855,
+   "claimed_conversions": 274.0,
+   "claimed_revenue": 193886.3072146803,
+   "platform_roas": 6.623491821482049,
+   "true_incremental_orders": 199,
+   "true_incremental_revenue": 143168.72303166127,
+   "true_iroas": 4.890891366775371,
+   "true_incremental_profit": 20836.531490835583,
+   "credit_gap_revenue": 50717.58418301903,
+   "organic_orders": 540,
+   "total_orders": 739
+  },
+  {
+   "scenario": "restaurant_1000",
+   "seed_index": 0,
+   "policy": "chase_roas",
+   "spend": 24529.535811678157,
+   "claimed_conversions": 250.0,
+   "claimed_revenue": 179019.0148056597,
+   "platform_roas": 7.298100387225075,
+   "true_incremental_orders": 150,
+   "true_incremental_revenue": 105703.61027692935,
+   "true_iroas": 4.3092380992633945,
+   "true_incremental_profit": 12466.727785247116,
+   "credit_gap_revenue": 73315.40452873036,
+   "organic_orders": 540,
+   "total_orders": 690
+  },
+  {
+   "scenario": "restaurant_1000",
+   "seed_index": 0,
+   "policy": "ts_platform",
+   "spend": 17869.52922981448,
+   "claimed_conversions": 221.0,
+   "claimed_revenue": 156292.40677077993,
+   "platform_roas": 8.746308017449799,
+   "true_incremental_orders": 90,
+   "true_incremental_revenue": 62840.96734856922,
+   "true_iroas": 3.5166548900304533,
+   "true_incremental_profit": 4124.809342184744,
+   "credit_gap_revenue": 93451.43942221071,
+   "organic_orders": 540,
+   "total_orders": 630
+  },
+  {
+   "scenario": "restaurant_1000",
+   "seed_index": 0,
+   "policy": "ts_holdout",
+   "spend": 21280.657094541744,
+   "claimed_conversions": 215.0,
+   "claimed_revenue": 150602.59362536512,
+   "platform_roas": 7.076971023793858,
+   "true_incremental_orders": 123,
+   "true_incremental_revenue": 88538.05325480422,
+   "true_iroas": 4.1604943334909175,
+   "true_incremental_profit": 9707.661544639734,
+   "credit_gap_revenue": 62064.54037056089,
+   "organic_orders": 540,
+   "total_orders": 663
+  },
+  {
+   "scenario": "restaurant_1000",
+   "seed_index": 0,
+   "policy": "oracle",
+   "spend": 29998.40240646751,
+   "claimed_conversions": 246.0,
+   "claimed_revenue": 177170.7835875573,
+   "platform_roas": 5.906007299554063,
+   "true_incremental_orders": 230,
+   "true_incremental_revenue": 158011.51935763567,
+   "true_iroas": 5.2673311470603235,
+   "true_incremental_profit": 25305.62936870497,
+   "credit_gap_revenue": 19159.264229921624,
+   "organic_orders": 540,
+   "total_orders": 770,
+   "oracle_rollouts": 66,
+   "oracle_plan": {
+    "alloc": {
+     "broad": {
+      "optimize": "conversions",
+      "creative": 2,
+      "budget": 1000.0
+     }
+    },
+    "phases": [
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ ]
+}

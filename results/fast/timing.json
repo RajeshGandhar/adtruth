@@ -1,0 +1,36 @@
+{
+ "ok": true,
+ "runs": [
+  {
+   "scenario": "bakery_300",
+   "build_world_seconds": 0.066,
+   "thirty_days_seconds": 0.059,
+   "total_seconds": 0.124
+  },
+  {
+   "scenario": "salon_500",
+   "build_world_seconds": 0.064,
+   "thirty_days_seconds": 0.061,
+   "total_seconds": 0.125
+  },
+  {
+   "scenario": "newcafe_700",
+   "build_world_seconds": 0.088,
+   "thirty_days_seconds": 0.071,
+   "total_seconds": 0.158
+  },
+  {
+   "scenario": "clinic_800",
+   "build_world_seconds": 0.103,
+   "thirty_days_seconds": 0.088,
+   "total_seconds": 0.191
+  },
+  {
+   "scenario": "restaurant_1000",
+   "build_world_seconds": 0.126,
+   "thirty_days_seconds": 0.101,
+   "total_seconds": 0.227
+  }
+ ],
+ "measured": "slowest scenario (restaurant_1000, five campaigns): 0.23 s including 0.13 s to build the world; limit 10 s"
+}

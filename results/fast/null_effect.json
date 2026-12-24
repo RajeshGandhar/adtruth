@@ -1,0 +1,30 @@
+{
+ "ok": true,
+ "runs": [
+  {
+   "scenario": "bakery_300",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 93.0,
+   "claimed_revenue": 33255.16,
+   "spend": 8984.5
+  },
+  {
+   "scenario": "salon_500",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 70.0,
+   "claimed_revenue": 56550.98,
+   "spend": 14660.69
+  },
+  {
+   "scenario": "newcafe_700",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 24.0,
+   "claimed_revenue": 9809.98,
+   "spend": 16214.36
+  }
+ ],
+ "measured": "true extra orders exactly 0 in 3 of 3 scenarios; the platform still claimed 187 orders worth \u20b999,616 in 3 of 3"
+}

@@ -1,0 +1,27 @@
+{
+ "ok": true,
+ "runs": [
+  {
+   "scenario": "salon_500",
+   "policy": "chase_roas",
+   "sha256_run1": "58f4fa0a8d7fd567c7d02a5cf8735dff5a5f30784057868576533caea5f31243",
+   "sha256_run2": "58f4fa0a8d7fd567c7d02a5cf8735dff5a5f30784057868576533caea5f31243",
+   "bytes": 22439
+  },
+  {
+   "scenario": "boutique_1500",
+   "policy": "ts_holdout",
+   "sha256_run1": "01d442f0d5e82e233f6e74a497e4bb22d81afb063393a316baeb3a13ea1de277",
+   "sha256_run2": "01d442f0d5e82e233f6e74a497e4bb22d81afb063393a316baeb3a13ea1de277",
+   "bytes": 32684
+  },
+  {
+   "scenario": "d2c_3000",
+   "policy": "ts_platform",
+   "sha256_run1": "45b0771f9ce3eb215f0b36a7737d32d62c06625f894a52424e63345284fcc668",
+   "sha256_run2": "45b0771f9ce3eb215f0b36a7737d32d62c06625f894a52424e63345284fcc668",
+   "bytes": 18418
+  }
+ ],
+ "measured": "3 of 3 log pairs byte-identical, 73,541 bytes compared"
+}

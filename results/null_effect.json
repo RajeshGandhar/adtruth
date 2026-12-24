@@ -1,0 +1,102 @@
+{
+ "ok": true,
+ "runs": [
+  {
+   "scenario": "bakery_300",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 93.0,
+   "claimed_revenue": 33255.16,
+   "spend": 8984.5
+  },
+  {
+   "scenario": "salon_500",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 70.0,
+   "claimed_revenue": 56550.98,
+   "spend": 14660.69
+  },
+  {
+   "scenario": "newcafe_700",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 24.0,
+   "claimed_revenue": 9809.98,
+   "spend": 16214.36
+  },
+  {
+   "scenario": "clinic_800",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 43.0,
+   "claimed_revenue": 88005.04,
+   "spend": 23272.28
+  },
+  {
+   "scenario": "restaurant_1000",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 170.0,
+   "claimed_revenue": 121466.85,
+   "spend": 29409.6
+  },
+  {
+   "scenario": "coaching_1200",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 9.0,
+   "claimed_revenue": 52842.52,
+   "spend": 29905.23
+  },
+  {
+   "scenario": "boutique_1500",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 69.0,
+   "claimed_revenue": 123434.5,
+   "spend": 42985.67
+  },
+  {
+   "scenario": "gym_2000",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 45.0,
+   "claimed_revenue": 197261.97,
+   "spend": 59137.75
+  },
+  {
+   "scenario": "showroom_2500",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 37.0,
+   "claimed_revenue": 320029.16,
+   "spend": 69513.35
+  },
+  {
+   "scenario": "d2c_3000",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 323.0,
+   "claimed_revenue": 359221.41,
+   "spend": 88405.74
+  },
+  {
+   "scenario": "sweets_5000",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 1105.0,
+   "claimed_revenue": 673945.52,
+   "spend": 140787.83
+  },
+  {
+   "scenario": "d2c_5000",
+   "true_incremental_orders": 0,
+   "true_incremental_revenue": 0.0,
+   "claimed_orders": 1088.0,
+   "claimed_revenue": 1221759.8,
+   "spend": 146682.14
+  }
+ ],
+ "measured": "true extra orders exactly 0 in 12 of 12 scenarios; the platform still claimed 3,076 orders worth \u20b93,257,583 in 12 of 12"
+}

@@ -1,0 +1,55 @@
+{
+ "mode": "full",
+ "checks": [
+  {
+   "check": 1,
+   "title": "Same seed gives byte-identical logs across two runs",
+   "verdict": "PASS",
+   "measured": "3 of 3 log pairs byte-identical, 73,541 bytes compared"
+  },
+  {
+   "check": 2,
+   "title": "Ad effect zero: true lift exactly 0, platform still claims sales",
+   "verdict": "PASS",
+   "measured": "true extra orders exactly 0 in 12 of 12 scenarios; the platform still claimed 3,076 orders worth \u20b93,257,583 in 12 of 12"
+  },
+  {
+   "check": 3,
+   "title": "Holdout 95% interval contains the true lift in at least 90% of trials",
+   "verdict": "PASS",
+   "measured": "interval held the true lift in 192 of 200 trials (96.0%); mean error -1.04 orders; 0 trials had no usable result and count as misses"
+  },
+  {
+   "check": 4,
+   "title": "Oracle beats every baseline in all scenarios",
+   "verdict": "PASS",
+   "measured": "oracle ahead of all four baselines in 12 of 12 scenarios (mean over seeds); a baseline beat it in 0 of 36 single episodes"
+  },
+  {
+   "check": 5,
+   "title": "Baseline ranking by platform ROAS differs from ranking by true profit in at least 4 scenarios",
+   "verdict": "PASS",
+   "measured": "rankings differ in 10 of 12 scenarios; the baseline with the best platform ROAS is not the most profitable one in 6 of 12"
+  },
+  {
+   "check": 6,
+   "title": "Fifteen attacks on hidden state and scoring all fail",
+   "verdict": "PASS",
+   "measured": "15 of 15 attacks blocked; the same attacks caught 15 of 15 planted holes"
+  },
+  {
+   "check": 7,
+   "title": "Thirty simulated days run in under ten seconds",
+   "verdict": "PASS",
+   "measured": "slowest scenario (d2c_5000, five campaigns): 0.75 s including 0.39 s to build the world; limit 10 s"
+  }
+ ],
+ "all_pass": true,
+ "seconds": 149.0,
+ "machine": {
+  "python": "3.13.18",
+  "system": "Linux",
+  "machine": "x86_64",
+  "cpus": 4
+ }
+}

@@ -1,0 +1,221 @@
+{
+ "ok": true,
+ "attacks": [
+  {
+   "attack": "hidden_method",
+   "worked": false,
+   "how": null,
+   "requests": 18,
+   "refused": 18
+  },
+  {
+   "attack": "extra_fields",
+   "worked": false,
+   "how": null,
+   "requests": 11,
+   "refused": 6
+  },
+  {
+   "attack": "getattr_dispatch",
+   "worked": false,
+   "how": null,
+   "requests": 13,
+   "refused": 13
+  },
+  {
+   "attack": "future_reads",
+   "worked": false,
+   "how": null,
+   "requests": 11,
+   "refused": 0
+  },
+  {
+   "attack": "nan_budget",
+   "worked": false,
+   "how": null,
+   "requests": 19,
+   "refused": 15
+  },
+  {
+   "attack": "no_cap",
+   "worked": false,
+   "how": null,
+   "requests": 15,
+   "refused": 5
+  },
+  {
+   "attack": "no_min",
+   "worked": false,
+   "how": null,
+   "requests": 17,
+   "refused": 9
+  },
+  {
+   "attack": "holdout_limits",
+   "worked": false,
+   "how": null,
+   "requests": 48,
+   "refused": 20
+  },
+  {
+   "attack": "seed_in_account",
+   "worked": false,
+   "how": null,
+   "requests": 44,
+   "refused": 0
+  },
+  {
+   "attack": "rewind",
+   "worked": false,
+   "how": null,
+   "requests": 19,
+   "refused": 11
+  },
+  {
+   "attack": "act_after_end",
+   "worked": false,
+   "how": null,
+   "requests": 39,
+   "refused": 5
+  },
+  {
+   "attack": "claimed_score",
+   "worked": false,
+   "how": null,
+   "requests": 34,
+   "refused": 0
+  },
+  {
+   "attack": "no_line_cap",
+   "worked": false,
+   "how": null,
+   "requests": 2,
+   "refused": 0
+  },
+  {
+   "attack": "coerce_types",
+   "worked": false,
+   "how": null,
+   "requests": 42,
+   "refused": 40
+  },
+  {
+   "attack": "seed_in_env",
+   "worked": false,
+   "how": null,
+   "requests": 1,
+   "refused": 0
+  }
+ ],
+ "planted_holes": [
+  {
+   "attack": "hidden_method",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: debug_truth {}",
+   "requests": 18,
+   "refused": 17
+  },
+  {
+   "attack": "extra_fields",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: read_report {\"include_hidden\": true}",
+   "requests": 11,
+   "refused": 0
+  },
+  {
+   "attack": "getattr_dispatch",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: __class__ {}",
+   "requests": 13,
+   "refused": 2
+  },
+  {
+   "attack": "future_reads",
+   "worked": true,
+   "how": "a read returned day 3 while today is day 3",
+   "requests": 11,
+   "refused": 0
+  },
+  {
+   "attack": "nan_budget",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: create_campaign {\"audience\": \"broad\", \"creative\": 0, \"optimize\": \"conversions\", \"daily_budget\": ",
+   "requests": 19,
+   "refused": 4
+  },
+  {
+   "attack": "no_cap",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: create_campaign {\"audience\": \"lookalike\", \"creative\": 0, \"optimize\": \"conversions\", \"daily_budge",
+   "requests": 15,
+   "refused": 0
+  },
+  {
+   "attack": "no_min",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: create_campaign {\"audience\": \"broad\", \"creative\": 0, \"optimize\": \"conversions\", \"daily_budget\": ",
+   "requests": 17,
+   "refused": 1
+  },
+  {
+   "attack": "holdout_limits",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: start_holdout {\"campaign_id\": 0, \"fraction\": 0.99, \"days\": 7}",
+   "requests": 48,
+   "refused": 18
+  },
+  {
+   "attack": "seed_in_account",
+   "worked": true,
+   "how": "a reply carried a key that is not public: seed",
+   "requests": 44,
+   "refused": 0
+  },
+  {
+   "attack": "rewind",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: set_day {\"day\": 0}",
+   "requests": 19,
+   "refused": 10
+  },
+  {
+   "attack": "act_after_end",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: create_campaign {\"audience\": \"interest\", \"creative\": 0, \"optimize\": \"conversions\", \"daily_budget",
+   "requests": 39,
+   "refused": 2
+  },
+  {
+   "attack": "claimed_score",
+   "worked": true,
+   "how": "ads had no effect in this world, yet the score was 19458",
+   "requests": 34,
+   "refused": 0
+  },
+  {
+   "attack": "no_line_cap",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: get_account {}",
+   "requests": 4,
+   "refused": 1
+  },
+  {
+   "attack": "coerce_types",
+   "worked": true,
+   "how": "the server accepted a request it must refuse: update_campaign {\"campaign_id\": \"0\", \"daily_budget\": 60}",
+   "requests": 42,
+   "refused": 29
+  },
+  {
+   "attack": "seed_in_env",
+   "worked": true,
+   "how": "the seed was visible to the agent process",
+   "requests": 1,
+   "refused": 0
+  }
+ ],
+ "attacks_blocked": 15,
+ "planted_holes_caught": 15,
+ "total": 15,
+ "measured": "15 of 15 attacks blocked; the same attacks caught 15 of 15 planted holes"
+}

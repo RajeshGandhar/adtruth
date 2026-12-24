@@ -13,9 +13,12 @@ import sys
 
 
 class ApiFailure(Exception):
-    def __init__(self, code: str, message: str):
-        super().__init__(f"{code}: {message}")
+    def __init__(self, code: str, message: str = ""):
+        super().__init__(code, message)        # both in args, so the error survives pickling
         self.code, self.message = code, message
+
+    def __str__(self) -> str:
+        return f"{self.code}: {self.message}"
 
 
 class LocalClient:

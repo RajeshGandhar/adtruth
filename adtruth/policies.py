@@ -35,7 +35,8 @@ def _start_even(client):
 def _apply(client, acc, target: dict[int, float], current: dict[int, float]) -> dict[int, float]:
     """Move campaign budgets to ``target``. Below the minimum means paused. Cuts go first."""
     lo = acc["rules"]["min_campaign_budget"]
-    target = {cid: (b if b >= lo else 0.0) for cid, b in target.items()}
+    cap = acc["scenario"]["daily_budget"]     # sums of floats can land a hair above the cap
+    target = {cid: (min(b, cap) if b >= lo else 0.0) for cid, b in target.items()}
     for cid in sorted(target, key=lambda c: target[c] - current.get(c, 0.0)):
         new, old = target[cid], current.get(cid, 0.0)
         if abs(new - old) < 1e-6:

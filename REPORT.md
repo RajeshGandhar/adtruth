@@ -194,8 +194,8 @@ After the first full results:
   identical before and after.
 - An agent that sent requests and never read the replies could stall the referee
   forever. None of the fifteen attacks tried this. Fixed with a watchdog and a test.
-- The pipe code only worked on Linux and macOS. It now has a Windows branch, which has
-  not been run.
+- The pipe code used calls that exist only on Linux and macOS. It now has a Windows
+  branch, which has not been run on Windows.
 - One scenario's story sentence disagreed with its number, and one figure in the
   calibration notes could not be reproduced (DECISIONS.md, 2 and 10).
 
@@ -237,7 +237,9 @@ After the first full results:
   run may still surface problems.
 - **The CI workflow.** Nothing has been pushed, so it has never run on GitHub.
 - **Anything on Windows.** The encoding problems Windows would hit were reproduced on
-  Linux with an ASCII-only locale and fixed. The process-handling branch is untested.
+  Linux with an ASCII-only locale and fixed. The branch that stops an agent on Windows
+  is executed by one test that makes the code believe it is on Windows, which shows the
+  logic runs and nothing more. Windows itself has not been used.
 - **A human review.** No person has read the code line by line.
 
 ## How to reproduce

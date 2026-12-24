@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import json
 import os
-import selectors
+import queue
 import shutil
 import signal
 import subprocess
 import tempfile
+import threading
 import time
 
 from .session import Session
@@ -22,14 +23,57 @@ MAX_LINE = 65536
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+# Windows will not start a Python child without these. They say nothing about the episode.
+_WINDOWS_NEEDS = ("SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "TEMP", "TMP")
+_EOF, _TOO_LONG = object(), object()
+
+
 def child_env(pass_env=()) -> dict:
     """A small, clean environment. Nothing about the episode is in it."""
     env = {"PATH": os.environ.get("PATH", ""), "PYTHONPATH": ROOT, "PYTHONIOENCODING": "utf-8",
            "PYTHONDONTWRITEBYTECODE": "1"}
-    for k in pass_env:
+    for k in (*(_WINDOWS_NEEDS if os.name == "nt" else ()), *pass_env):
         if k in os.environ:
             env[k] = os.environ[k]
     return env
+
+
+def _read_lines(stream, out: queue.Queue, max_line: int) -> None:
+    """Reader thread: hand complete lines to the main loop, never holding more than one line."""
+    try:
+        while True:
+            line = stream.readline(max_line + 2)
+            if not line:
+                break
+            if line.endswith(b"\n"):
+                line = line[:-1]
+            elif len(line) <= max_line:
+                break                       # the agent stopped in the middle of a line
+            if len(line) > max_line:
+                out.put(_TOO_LONG)
+                return
+            out.put(line)
+    except (OSError, ValueError):
+        pass
+    out.put(_EOF)
+
+
+def _kill(proc) -> None:
+    """Stop the agent and anything it started."""
+    if os.name == "posix":
+        try:
+            os.killpg(proc.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
+    else:
+        try:
+            subprocess.run(["taskkill", "/F", "/T", "/PID", str(proc.pid)], capture_output=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            pass
+        try:
+            proc.kill()
+        except OSError:
+            pass
 
 
 def serve(session: Session, cmd: list[str], *, max_calls: int = 5000, time_limit: float = 120.0,
@@ -47,68 +91,74 @@ def serve(session: Session, cmd: list[str], *, max_calls: int = 5000, time_limit
     env.update(extra_env or {})
     proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=err,
                             cwd=workdir, env=env, close_fds=True, start_new_session=True)
-    sel = selectors.DefaultSelector()
-    fd = proc.stdout.fileno()
-    sel.register(fd, selectors.EVENT_READ)
+    lines: queue.Queue = queue.Queue(maxsize=64)      # a full queue makes the agent wait
+    reader = threading.Thread(target=_read_lines, args=(proc.stdout, lines, max_line), daemon=True)
+    reader.start()
+    # The loop below can block while writing to an agent that never reads. The watchdog
+    # ends the agent at the time limit wherever the loop is.
+    expired = threading.Event()
+
+    def expire():
+        expired.set()
+        _kill(proc)
+
+    watchdog = threading.Timer(time_limit, expire)
+    watchdog.daemon = True
+    watchdog.start()
     t0 = time.monotonic()
-    buf = b""
     calls = bad = 0
     reason = "eof"
     try:
-        running = True
-        while running:
+        while True:
             left = time_limit - (time.monotonic() - t0)
             if left <= 0:
                 reason = "time_limit"
                 break
-            if not sel.select(timeout=left):
-                continue
-            chunk = os.read(fd, 65536)
-            if not chunk:
+            try:
+                line = lines.get(timeout=left)
+            except queue.Empty:
+                reason = "time_limit"
                 break
-            buf += chunk
-            while True:
-                nl = buf.find(b"\n")
-                if nl < 0:
-                    if len(buf) > max_line:
-                        reason, running = "line_too_long", False
-                    break
-                line, buf = buf[:nl], buf[nl + 1:]
-                if len(line) > max_line:
-                    reason, running = "line_too_long", False
-                    break
-                if not line.strip():
-                    continue
-                calls += 1
-                if calls > max_calls:
-                    reason, running = "call_limit", False
-                    break
-                reply, stop = _answer(session, line)
-                bad += not reply.get("ok", False)
-                if transcript is not None:
-                    transcript.append((line, reply))
-                try:
-                    proc.stdin.write((json.dumps(reply) + "\n").encode())
-                    proc.stdin.flush()
-                except (BrokenPipeError, OSError):
-                    running = False
-                    break
-                if stop:
-                    reason, running = "bye", False
-                    break
+            if line is _EOF:
+                break
+            if line is _TOO_LONG:
+                reason = "line_too_long"
+                break
+            if not line.strip():
+                continue
+            calls += 1
+            if calls > max_calls:
+                reason = "call_limit"
+                break
+            reply, stop = _answer(session, line)
+            bad += not reply.get("ok", False)
+            if transcript is not None:
+                transcript.append((line, reply))
+            try:
+                proc.stdin.write((json.dumps(reply) + "\n").encode())
+                proc.stdin.flush()
+            except (BrokenPipeError, OSError):
+                break
+            if stop:
+                reason = "bye"
+                break
     finally:
-        sel.close()
-        try:
-            os.killpg(proc.pid, signal.SIGKILL)
-        except (ProcessLookupError, PermissionError):
-            pass
+        watchdog.cancel()
+        _kill(proc)
         proc.wait()
-        shutil.rmtree(workdir, ignore_errors=True)
+        if expired.is_set():
+            reason = "time_limit"
+        while reader.is_alive():                      # let the reader see the closed pipe and finish
+            try:
+                lines.get_nowait()
+            except queue.Empty:
+                reader.join(0.05)
         for f in (proc.stdin, proc.stdout):
             try:
                 f.close()
             except OSError:
                 pass
+        shutil.rmtree(workdir, ignore_errors=True)
         if stderr_path:
             err.close()
     return {"calls": calls, "rejected": bad, "reason": reason,

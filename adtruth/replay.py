@@ -12,6 +12,7 @@ import argparse
 import json
 import os
 
+from . import console_utf8
 from .client import LocalClient
 from .oracle import oracle_policy_for
 from .policies import BASELINES
@@ -91,7 +92,7 @@ def build_web(path: str | None = None, seed_index: int = 0) -> str:
             "runs": runs})
     path = path or os.path.join(ROOT, "web", "data.js")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write("// Written by `python -m adtruth.replay --build-web`. Do not edit by hand.\n")
         f.write("window.ADTRUTH_DATA = " + json.dumps(data, separators=(",", ":")) + ";\n")
     return path
@@ -105,12 +106,13 @@ def main(argv=None) -> None:
     ap.add_argument("--out", default=None)
     ap.add_argument("--build-web", action="store_true")
     a = ap.parse_args(argv)
+    console_utf8()
     if a.build_web:
         print("wrote", build_web())
         return
     text = "\n".join(play_log(a.scenario, a.policy, a.seed_index)) + "\n"
     if a.out:
-        with open(a.out, "w", newline="\n") as f:
+        with open(a.out, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
     else:
         print(text, end="")

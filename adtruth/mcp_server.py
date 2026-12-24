@@ -81,7 +81,7 @@ def build_server(session: Session, result_file: str | None = None) -> MCPServer:
         """Run the ads for one day."""
         out = call("advance_day")
         if out.get("done") and result_file:
-            with open(result_file, "w") as f:
+            with open(result_file, "w", encoding="utf-8") as f:
                 json.dump(Referee(session).finish(), f, indent=1)
         return out
 
@@ -96,7 +96,10 @@ def main(argv=None) -> None:
     ap.add_argument("--result-file", default=None)
     ap.add_argument("--transport", default="stdio", choices=["stdio", "streamable-http"])
     a = ap.parse_args(argv)
-    salt = open(a.salt_file, "rb").read().strip() if a.salt_file else PUBLIC_SALT
+    salt = PUBLIC_SALT
+    if a.salt_file:
+        with open(a.salt_file, "rb") as f:
+            salt = f.read().strip()
     session = Session(a.scenario, episode_seed(salt, a.scenario, a.seed_index))
     build_server(session, a.result_file).run(a.transport)
 

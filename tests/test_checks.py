@@ -138,7 +138,7 @@ def test_model_loop_plays_an_episode_with_a_scripted_model(tmp_path):
     info = play_episode(model, "claude-opus-5-6", session, spend)
     assert info == {"status": "finished", "requests": 7, "day_reached": 30} and session.done
     assert spend.spent == pytest.approx(7 * (1000 * 4 + 100 * 20) / 1e6)
-    assert json.load(open(tmp_path / "spend.json"))["requests"] == 7
+    assert json.loads((tmp_path / "spend.json").read_text(encoding="utf-8"))["requests"] == 7
     history = model.requests[-1]["messages"]                 # one list, grown in place by the loop
     results = next(m["content"] for m in history if isinstance(m["content"], list) and len(m["content"]) == 2
                    and isinstance(m["content"][0], dict))    # the replies to the two creates
@@ -159,4 +159,5 @@ def test_model_evaluation_is_marked_not_run_without_a_key(tmp_path, monkeypatch)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     out = tmp_path / "model_eval.json"
     assert llm_agent.main(["--run", "--out", str(out)]) == 0
-    assert json.load(open(out))["status"] == "not run"
+    with open(out, encoding="utf-8") as f:
+        assert json.load(f)["status"] == "not run"

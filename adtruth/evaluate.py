@@ -15,6 +15,7 @@ import os
 import statistics
 import time
 
+from . import console_utf8
 from .client import LocalClient
 from .oracle import oracle_policy_for, play as oracle_play, schedule as oracle_schedule
 from .policies import BASELINES
@@ -171,11 +172,15 @@ def main(argv=None) -> None:
     ap.add_argument("--salt-file", default=None, help="file holding a private salt; default is the public salt")
     ap.add_argument("--out", default="results/benchmark.json")
     a = ap.parse_args(argv)
-    salt = open(a.salt_file, "rb").read().strip() if a.salt_file else PUBLIC_SALT
+    console_utf8()
+    salt = PUBLIC_SALT
+    if a.salt_file:
+        with open(a.salt_file, "rb") as f:
+            salt = f.read().strip()
     res = run_benchmark(a.scenarios, a.seeds, salt, not a.no_oracle, a.workers,
                         progress=lambda n, m: print(f"  {n}/{m} scenario-seed cells done", flush=True))
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    with open(a.out, "w") as f:
+    with open(a.out, "w", encoding="utf-8") as f:
         json.dump(res, f, indent=1)
     s = res["summary"]
     print(f"wrote {a.out} in {res['meta']['seconds']}s")

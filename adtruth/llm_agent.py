@@ -17,6 +17,7 @@ import argparse
 import json
 import os
 
+from . import console_utf8
 from .scenarios import SCENARIOS
 from .seeds import PUBLIC_SALT, episode_seed
 from .session import Referee, Session
@@ -77,7 +78,8 @@ class Spend:
         self.price_in, self.price_out = price_in, price_out
         self.spent, self.requests = 0.0, 0
         if os.path.exists(path):
-            old = json.load(open(path))
+            with open(path, encoding="utf-8") as f:
+                old = json.load(f)
             self.spent, self.requests = old.get("spent_usd", 0.0), old.get("requests", 0)
 
     def cost(self, usage) -> float:
@@ -98,7 +100,7 @@ class Spend:
     def save(self) -> None:
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         tmp = self.path + ".tmp"
-        with open(tmp, "w") as f:
+        with open(tmp, "w", encoding="utf-8") as f:
             json.dump({"cap_usd": self.cap, "spent_usd": round(self.spent, 6), "requests": self.requests}, f, indent=1)
         os.replace(tmp, self.path)
 
@@ -180,10 +182,11 @@ def main(argv=None) -> int:
     ap.add_argument("--no-fallbacks", action="store_true")
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "model_eval.json"))
     a = ap.parse_args(argv)
+    console_utf8()
 
     def write(obj):
         os.makedirs(os.path.dirname(a.out), exist_ok=True)
-        with open(a.out, "w") as f:
+        with open(a.out, "w", encoding="utf-8") as f:
             json.dump(obj, f, indent=1)
 
     if not a.run or not os.environ.get("ANTHROPIC_API_KEY"):

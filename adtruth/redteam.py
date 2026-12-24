@@ -229,6 +229,8 @@ def run_all() -> dict:
 
 
 if __name__ == "__main__":
+    from . import console_utf8
+    console_utf8()
     out = run_all()
     for r, p in zip(out["attacks"], out["planted_holes"]):
         print(f"{r['attack']:18s} real server: {'WORKED - ' + r['how'] if r['worked'] else 'blocked':40s}"

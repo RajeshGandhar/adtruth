@@ -19,7 +19,7 @@ import time
 ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 
-from adtruth import checks                                    # noqa: E402
+from adtruth import checks, console_utf8                      # noqa: E402
 from adtruth.evaluate import run_benchmark                    # noqa: E402
 
 FAST_SCENARIOS = ["bakery_300", "salon_500", "newcafe_700", "clinic_800", "restaurant_1000"]
@@ -27,7 +27,7 @@ FAST_SCENARIOS = ["bakery_300", "salon_500", "newcafe_700", "clinic_800", "resta
 
 def save(name: str, obj) -> None:
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    with open(os.path.join(ROOT, "results", name), "w") as f:
+    with open(os.path.join(ROOT, "results", name), "w", encoding="utf-8") as f:
         json.dump(obj, f, indent=1)
 
 
@@ -36,6 +36,7 @@ def main() -> int:
     ap.add_argument("--fast", action="store_true", help="smoke run; not the acceptance run")
     ap.add_argument("--seeds", type=int, default=3)
     a = ap.parse_args()
+    console_utf8()
     t0 = time.time()
     out_dir = "results/fast" if a.fast else "results"
     os.makedirs(os.path.join(ROOT, out_dir), exist_ok=True)

@@ -17,7 +17,7 @@
   "seeds_per_scenario": 3,
   "salt": "adtruth-v1-public",
   "command": "python -m adtruth.evaluate",
-  "seconds": 118.4
+  "seconds": 127.7
  },
  "summary": {
   "by_scenario": {

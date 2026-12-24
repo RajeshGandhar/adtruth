@@ -41,11 +41,11 @@
    "check": 7,
    "title": "Thirty simulated days run in under ten seconds",
    "verdict": "PASS",
-   "measured": "slowest scenario (d2c_5000, five campaigns): 0.75 s including 0.39 s to build the world; limit 10 s"
+   "measured": "slowest scenario (d2c_5000, five campaigns): 0.79 s including 0.41 s to build the world; limit 10 s"
   }
  ],
  "all_pass": true,
- "seconds": 149.0,
+ "seconds": 160.0,
  "machine": {
   "python": "3.13.18",
   "system": "Linux",

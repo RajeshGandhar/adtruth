@@ -1,0 +1,844 @@
+{
+ "what": "single test campaigns on a third of the daily budget, pooled over the seeds; ranges are across the 12 scenarios",
+ "seeds": [
+  11,
+  12,
+  13
+ ],
+ "ranges": {
+  "cpm_conversion_campaigns": [
+   126.62,
+   249.96
+  ],
+  "cpm_reach_campaigns": [
+   50.61,
+   69.0
+  ],
+  "click_rate_conversion_campaigns": [
+   0.00279,
+   0.00895
+  ],
+  "platform_roas_prospecting": [
+   1.195,
+   21.18
+  ],
+  "platform_roas_retargeting": [
+   4.369,
+   23.291
+  ],
+  "platform_roas_customers": [
+   4.048,
+   23.613
+  ],
+  "true_iroas_prospecting": [
+   1.006,
+   5.207
+  ],
+  "true_iroas_retargeting": [
+   1.328,
+   3.147
+  ],
+  "true_iroas_customers": [
+   1.009,
+   3.101
+  ],
+  "outside_market_share_broad_conversion": [
+   0.3071,
+   0.5987
+  ]
+ },
+ "cells": [
+  {
+   "scenario": "bakery_300",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9993,
+   "cpm": 150.15,
+   "click_rate": 0.00881,
+   "outside_market_share": 0.3534,
+   "platform_roas": 6.652,
+   "true_iroas": 2.73
+  },
+  {
+   "scenario": "bakery_300",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9991,
+   "cpm": 167.42,
+   "click_rate": 0.00843,
+   "outside_market_share": 0.1402,
+   "platform_roas": 5.315,
+   "true_iroas": 3.286
+  },
+  {
+   "scenario": "bakery_300",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.999,
+   "cpm": 162.7,
+   "click_rate": 0.00661,
+   "outside_market_share": 0.1411,
+   "platform_roas": 2.164,
+   "true_iroas": 1.872
+  },
+  {
+   "scenario": "bakery_300",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.8023,
+   "cpm": 181.75,
+   "click_rate": 0.0072,
+   "outside_market_share": 0.0,
+   "platform_roas": 10.986,
+   "true_iroas": 1.717
+  },
+  {
+   "scenario": "bakery_300",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9987,
+   "cpm": 176.81,
+   "click_rate": 0.00614,
+   "outside_market_share": 0.0,
+   "platform_roas": 7.685,
+   "true_iroas": 2.492
+  },
+  {
+   "scenario": "bakery_300",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 0.9999,
+   "cpm": 50.61,
+   "click_rate": 0.00699,
+   "outside_market_share": 0.8114,
+   "platform_roas": 0.946,
+   "true_iroas": 2.58
+  },
+  {
+   "scenario": "salon_500",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9997,
+   "cpm": 138.93,
+   "click_rate": 0.00784,
+   "outside_market_share": 0.4532,
+   "platform_roas": 7.497,
+   "true_iroas": 2.425
+  },
+  {
+   "scenario": "salon_500",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9995,
+   "cpm": 156.1,
+   "click_rate": 0.00672,
+   "outside_market_share": 0.1953,
+   "platform_roas": 6.814,
+   "true_iroas": 2.589
+  },
+  {
+   "scenario": "salon_500",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9994,
+   "cpm": 161.7,
+   "click_rate": 0.00492,
+   "outside_market_share": 0.1719,
+   "platform_roas": 2.679,
+   "true_iroas": 1.737
+  },
+  {
+   "scenario": "salon_500",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.5528,
+   "cpm": 179.42,
+   "click_rate": 0.00641,
+   "outside_market_share": 0.0,
+   "platform_roas": 15.575,
+   "true_iroas": 2.029
+  },
+  {
+   "scenario": "salon_500",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9993,
+   "cpm": 172.86,
+   "click_rate": 0.00391,
+   "outside_market_share": 0.0,
+   "platform_roas": 8.658,
+   "true_iroas": 1.756
+  },
+  {
+   "scenario": "salon_500",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 54.57,
+   "click_rate": 0.00692,
+   "outside_market_share": 0.8088,
+   "platform_roas": 1.358,
+   "true_iroas": 2.29
+  },
+  {
+   "scenario": "newcafe_700",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9998,
+   "cpm": 137.2,
+   "click_rate": 0.00862,
+   "outside_market_share": 0.5527,
+   "platform_roas": 1.558,
+   "true_iroas": 2.936
+  },
+  {
+   "scenario": "newcafe_700",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9996,
+   "cpm": 163.45,
+   "click_rate": 0.00756,
+   "outside_market_share": 0.2045,
+   "platform_roas": 1.709,
+   "true_iroas": 3.619
+  },
+  {
+   "scenario": "newcafe_700",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9996,
+   "cpm": 170.43,
+   "click_rate": 0.00539,
+   "outside_market_share": 0.1372,
+   "platform_roas": 1.195,
+   "true_iroas": 2.167
+  },
+  {
+   "scenario": "newcafe_700",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.3701,
+   "cpm": 184.82,
+   "click_rate": 0.00668,
+   "outside_market_share": 0.0,
+   "platform_roas": 4.369,
+   "true_iroas": 1.763
+  },
+  {
+   "scenario": "newcafe_700",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.1459,
+   "cpm": 196.96,
+   "click_rate": 0.00604,
+   "outside_market_share": 0.0,
+   "platform_roas": 4.048,
+   "true_iroas": 1.031
+  },
+  {
+   "scenario": "newcafe_700",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 54.66,
+   "click_rate": 0.00709,
+   "outside_market_share": 0.8157,
+   "platform_roas": 0.409,
+   "true_iroas": 1.697
+  },
+  {
+   "scenario": "clinic_800",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9998,
+   "cpm": 128.25,
+   "click_rate": 0.00749,
+   "outside_market_share": 0.5764,
+   "platform_roas": 4.686,
+   "true_iroas": 1.977
+  },
+  {
+   "scenario": "clinic_800",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9997,
+   "cpm": 147.95,
+   "click_rate": 0.0063,
+   "outside_market_share": 0.2402,
+   "platform_roas": 4.797,
+   "true_iroas": 3.072
+  },
+  {
+   "scenario": "clinic_800",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9997,
+   "cpm": 158.34,
+   "click_rate": 0.00487,
+   "outside_market_share": 0.1605,
+   "platform_roas": 2.695,
+   "true_iroas": 1.542
+  },
+  {
+   "scenario": "clinic_800",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.5104,
+   "cpm": 181.43,
+   "click_rate": 0.0061,
+   "outside_market_share": 0.0,
+   "platform_roas": 12.547,
+   "true_iroas": 1.678
+  },
+  {
+   "scenario": "clinic_800",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.8987,
+   "cpm": 181.75,
+   "click_rate": 0.00319,
+   "outside_market_share": 0.0,
+   "platform_roas": 5.414,
+   "true_iroas": 1.009
+  },
+  {
+   "scenario": "clinic_800",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 54.24,
+   "click_rate": 0.00694,
+   "outside_market_share": 0.8086,
+   "platform_roas": 0.709,
+   "true_iroas": 1.052
+  },
+  {
+   "scenario": "restaurant_1000",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9998,
+   "cpm": 160.98,
+   "click_rate": 0.00895,
+   "outside_market_share": 0.3994,
+   "platform_roas": 10.068,
+   "true_iroas": 4.354
+  },
+  {
+   "scenario": "restaurant_1000",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9997,
+   "cpm": 179.0,
+   "click_rate": 0.00816,
+   "outside_market_share": 0.1649,
+   "platform_roas": 6.876,
+   "true_iroas": 5.207
+  },
+  {
+   "scenario": "restaurant_1000",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9996,
+   "cpm": 179.38,
+   "click_rate": 0.00553,
+   "outside_market_share": 0.1207,
+   "platform_roas": 3.463,
+   "true_iroas": 3.455
+  },
+  {
+   "scenario": "restaurant_1000",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.6221,
+   "cpm": 198.92,
+   "click_rate": 0.0066,
+   "outside_market_share": 0.0,
+   "platform_roas": 16.558,
+   "true_iroas": 3.145
+  },
+  {
+   "scenario": "restaurant_1000",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.8434,
+   "cpm": 202.75,
+   "click_rate": 0.00498,
+   "outside_market_share": 0.0,
+   "platform_roas": 10.453,
+   "true_iroas": 2.12
+  },
+  {
+   "scenario": "restaurant_1000",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 58.03,
+   "click_rate": 0.0071,
+   "outside_market_share": 0.8142,
+   "platform_roas": 1.673,
+   "true_iroas": 3.082
+  },
+  {
+   "scenario": "coaching_1200",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 126.62,
+   "click_rate": 0.0075,
+   "outside_market_share": 0.5987,
+   "platform_roas": 4.024,
+   "true_iroas": 1.549
+  },
+  {
+   "scenario": "coaching_1200",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9998,
+   "cpm": 146.37,
+   "click_rate": 0.00628,
+   "outside_market_share": 0.2452,
+   "platform_roas": 6.569,
+   "true_iroas": 4.447
+  },
+  {
+   "scenario": "coaching_1200",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9998,
+   "cpm": 158.11,
+   "click_rate": 0.00481,
+   "outside_market_share": 0.1518,
+   "platform_roas": 2.673,
+   "true_iroas": 1.906
+  },
+  {
+   "scenario": "coaching_1200",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.4982,
+   "cpm": 178.3,
+   "click_rate": 0.00553,
+   "outside_market_share": 0.0,
+   "platform_roas": 13.029,
+   "true_iroas": 1.697
+  },
+  {
+   "scenario": "coaching_1200",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.2125,
+   "cpm": 179.52,
+   "click_rate": 0.00352,
+   "outside_market_share": 0.0,
+   "platform_roas": 15.38,
+   "true_iroas": 2.204
+  },
+  {
+   "scenario": "coaching_1200",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 54.8,
+   "click_rate": 0.00694,
+   "outside_market_share": 0.8076,
+   "platform_roas": 0.242,
+   "true_iroas": 1.194
+  },
+  {
+   "scenario": "boutique_1500",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 131.8,
+   "click_rate": 0.00768,
+   "outside_market_share": 0.5281,
+   "platform_roas": 5.984,
+   "true_iroas": 2.111
+  },
+  {
+   "scenario": "boutique_1500",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 150.23,
+   "click_rate": 0.0063,
+   "outside_market_share": 0.2155,
+   "platform_roas": 4.567,
+   "true_iroas": 2.705
+  },
+  {
+   "scenario": "boutique_1500",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9998,
+   "cpm": 157.87,
+   "click_rate": 0.00475,
+   "outside_market_share": 0.1557,
+   "platform_roas": 2.011,
+   "true_iroas": 1.284
+  },
+  {
+   "scenario": "boutique_1500",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.4908,
+   "cpm": 174.69,
+   "click_rate": 0.00611,
+   "outside_market_share": 0.0,
+   "platform_roas": 11.205,
+   "true_iroas": 2.333
+  },
+  {
+   "scenario": "boutique_1500",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.831,
+   "cpm": 174.67,
+   "click_rate": 0.00338,
+   "outside_market_share": 0.0,
+   "platform_roas": 7.613,
+   "true_iroas": 1.515
+  },
+  {
+   "scenario": "boutique_1500",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 54.58,
+   "click_rate": 0.00699,
+   "outside_market_share": 0.8083,
+   "platform_roas": 1.231,
+   "true_iroas": 1.571
+  },
+  {
+   "scenario": "gym_2000",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 143.78,
+   "click_rate": 0.00736,
+   "outside_market_share": 0.5867,
+   "platform_roas": 4.617,
+   "true_iroas": 1.893
+  },
+  {
+   "scenario": "gym_2000",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 166.75,
+   "click_rate": 0.00632,
+   "outside_market_share": 0.2424,
+   "platform_roas": 4.438,
+   "true_iroas": 2.014
+  },
+  {
+   "scenario": "gym_2000",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9998,
+   "cpm": 178.99,
+   "click_rate": 0.00485,
+   "outside_market_share": 0.1552,
+   "platform_roas": 2.268,
+   "true_iroas": 1.438
+  },
+  {
+   "scenario": "gym_2000",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.608,
+   "cpm": 204.03,
+   "click_rate": 0.00536,
+   "outside_market_share": 0.0,
+   "platform_roas": 10.602,
+   "true_iroas": 1.678
+  },
+  {
+   "scenario": "gym_2000",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.6967,
+   "cpm": 206.41,
+   "click_rate": 0.00279,
+   "outside_market_share": 0.0,
+   "platform_roas": 7.074,
+   "true_iroas": 1.732
+  },
+  {
+   "scenario": "gym_2000",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 60.32,
+   "click_rate": 0.00696,
+   "outside_market_share": 0.8075,
+   "platform_roas": 1.317,
+   "true_iroas": 0.969
+  },
+  {
+   "scenario": "showroom_2500",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 142.19,
+   "click_rate": 0.00742,
+   "outside_market_share": 0.5873,
+   "platform_roas": 5.666,
+   "true_iroas": 2.959
+  },
+  {
+   "scenario": "showroom_2500",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 163.58,
+   "click_rate": 0.00658,
+   "outside_market_share": 0.2451,
+   "platform_roas": 5.049,
+   "true_iroas": 2.846
+  },
+  {
+   "scenario": "showroom_2500",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 174.8,
+   "click_rate": 0.0049,
+   "outside_market_share": 0.1629,
+   "platform_roas": 3.154,
+   "true_iroas": 1.873
+  },
+  {
+   "scenario": "showroom_2500",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.4144,
+   "cpm": 212.41,
+   "click_rate": 0.00538,
+   "outside_market_share": 0.0,
+   "platform_roas": 19.999,
+   "true_iroas": 3.147
+  },
+  {
+   "scenario": "showroom_2500",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.7031,
+   "cpm": 209.76,
+   "click_rate": 0.00302,
+   "outside_market_share": 0.0,
+   "platform_roas": 8.741,
+   "true_iroas": 1.901
+  },
+  {
+   "scenario": "showroom_2500",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 60.13,
+   "click_rate": 0.00702,
+   "outside_market_share": 0.8066,
+   "platform_roas": 1.722,
+   "true_iroas": 1.691
+  },
+  {
+   "scenario": "d2c_3000",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 139.27,
+   "click_rate": 0.00734,
+   "outside_market_share": 0.4033,
+   "platform_roas": 10.236,
+   "true_iroas": 1.94
+  },
+  {
+   "scenario": "d2c_3000",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 151.83,
+   "click_rate": 0.00619,
+   "outside_market_share": 0.1683,
+   "platform_roas": 7.607,
+   "true_iroas": 2.141
+  },
+  {
+   "scenario": "d2c_3000",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 156.86,
+   "click_rate": 0.00467,
+   "outside_market_share": 0.1398,
+   "platform_roas": 2.393,
+   "true_iroas": 1.006
+  },
+  {
+   "scenario": "d2c_3000",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.7324,
+   "cpm": 172.34,
+   "click_rate": 0.00576,
+   "outside_market_share": 0.0,
+   "platform_roas": 10.285,
+   "true_iroas": 1.328
+  },
+  {
+   "scenario": "d2c_3000",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.7597,
+   "cpm": 173.16,
+   "click_rate": 0.00331,
+   "outside_market_share": 0.0,
+   "platform_roas": 13.039,
+   "true_iroas": 1.488
+  },
+  {
+   "scenario": "d2c_3000",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 54.81,
+   "click_rate": 0.007,
+   "outside_market_share": 0.8088,
+   "platform_roas": 1.523,
+   "true_iroas": 0.969
+  },
+  {
+   "scenario": "sweets_5000",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 187.61,
+   "click_rate": 0.00853,
+   "outside_market_share": 0.3507,
+   "platform_roas": 8.827,
+   "true_iroas": 3.435
+  },
+  {
+   "scenario": "sweets_5000",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 206.74,
+   "click_rate": 0.00696,
+   "outside_market_share": 0.1485,
+   "platform_roas": 6.35,
+   "true_iroas": 3.046
+  },
+  {
+   "scenario": "sweets_5000",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 204.51,
+   "click_rate": 0.00495,
+   "outside_market_share": 0.1427,
+   "platform_roas": 2.435,
+   "true_iroas": 1.523
+  },
+  {
+   "scenario": "sweets_5000",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.4853,
+   "cpm": 249.96,
+   "click_rate": 0.00736,
+   "outside_market_share": 0.0,
+   "platform_roas": 18.227,
+   "true_iroas": 2.549
+  },
+  {
+   "scenario": "sweets_5000",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 222.1,
+   "click_rate": 0.00556,
+   "outside_market_share": 0.0,
+   "platform_roas": 8.143,
+   "true_iroas": 2.115
+  },
+  {
+   "scenario": "sweets_5000",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 69.0,
+   "click_rate": 0.00704,
+   "outside_market_share": 0.8125,
+   "platform_roas": 1.364,
+   "true_iroas": 2.119
+  },
+  {
+   "scenario": "d2c_5000",
+   "audience": "broad",
+   "optimize": "conversions",
+   "budget_spent_share": 1.0,
+   "cpm": 144.92,
+   "click_rate": 0.00722,
+   "outside_market_share": 0.3071,
+   "platform_roas": 21.18,
+   "true_iroas": 3.733
+  },
+  {
+   "scenario": "d2c_5000",
+   "audience": "interest",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 156.94,
+   "click_rate": 0.00586,
+   "outside_market_share": 0.1666,
+   "platform_roas": 14.282,
+   "true_iroas": 3.303
+  },
+  {
+   "scenario": "d2c_5000",
+   "audience": "lookalike",
+   "optimize": "conversions",
+   "budget_spent_share": 1.0,
+   "cpm": 159.3,
+   "click_rate": 0.00436,
+   "outside_market_share": 0.1986,
+   "platform_roas": 1.709,
+   "true_iroas": 1.225
+  },
+  {
+   "scenario": "d2c_5000",
+   "audience": "retarget",
+   "optimize": "conversions",
+   "budget_spent_share": 0.6057,
+   "cpm": 174.66,
+   "click_rate": 0.00627,
+   "outside_market_share": 0.0,
+   "platform_roas": 23.291,
+   "true_iroas": 2.793
+  },
+  {
+   "scenario": "d2c_5000",
+   "audience": "customers",
+   "optimize": "conversions",
+   "budget_spent_share": 0.9999,
+   "cpm": 163.99,
+   "click_rate": 0.00488,
+   "outside_market_share": 0.0,
+   "platform_roas": 23.613,
+   "true_iroas": 3.101
+  },
+  {
+   "scenario": "d2c_5000",
+   "audience": "broad",
+   "optimize": "reach",
+   "budget_spent_share": 1.0,
+   "cpm": 58.15,
+   "click_rate": 0.00698,
+   "outside_market_share": 0.8098,
+   "platform_roas": 2.684,
+   "true_iroas": 1.689
+  }
+ ]
+}

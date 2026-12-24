@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "scenarios": 12,
+  "seeds_per_scenario": 3,
+  "salt": "public",
+  "warm_audiences": [
+   "retarget",
+   "customers"
+  ],
+  "note": "sums over all scenarios and seeds, in simulated rupees"
+ },
+ "policies": {
+  "even_split": {
+   "budget_cap": 2115000.0,
+   "by_audience": {
+    "broad": {
+     "set": 423000.0,
+     "spent": 422953.9688617671
+    },
+    "interest": {
+     "set": 423000.0,
+     "spent": 422904.98903938656
+    },
+    "lookalike": {
+     "set": 423000.0,
+     "spent": 422895.3072814358
+    },
+    "retarget": {
+     "set": 423000.0,
+     "spent": 352132.91901803017
+    },
+    "customers": {
+     "set": 423000.0,
+     "spent": 387083.75553377066
+    }
+   },
+   "budget_set": 2115000.0,
+   "spent": 2007970.9397343902,
+   "warm_set": 846000.0,
+   "warm_spent": 739216.6745518008,
+   "cold_set": 1269000.0,
+   "cold_spent": 1268754.2651825894
+  },
+  "chase_roas": {
+   "budget_cap": 2115000.0,
+   "by_audience": {
+    "broad": {
+     "set": 228672.0,
+     "spent": 228662.76266489289
+    },
+    "interest": {
+     "set": 272508.39552,
+     "spent": 272451.4054558167
+    },
+    "lookalike": {
+     "set": 157306.54463999998,
+     "spent": 157259.77364162586
+    },
+    "retarget": {
+     "set": 873742.3050240001,
+     "spent": 371390.68437747285
+    },
+    "customers": {
+     "set": 582770.754816,
+     "spent": 395278.60581463855
+    }
+   },
+   "budget_set": 2115000.0,
+   "spent": 1425043.2319544468,
+   "warm_set": 1456513.0598400002,
+   "warm_spent": 766669.2901921114,
+   "cold_set": 658486.9401599998,
+   "cold_spent": 658373.9417623354
+  },
+  "ts_platform": {
+   "budget_cap": 2115000.0,
+   "by_audience": {
+    "broad": {
+     "set": 90719.25,
+     "spent": 90713.20598692445
+    },
+    "interest": {
+     "set": 113901.75,
+     "spent": 113873.6086630958
+    },
+    "lookalike": {
+     "set": 104862.0,
+     "spent": 104828.54656667667
+    },
+    "retarget": {
+     "set": 1210340.25,
+     "spent": 353601.1085699862
+    },
+    "customers": {
+     "set": 581957.25,
+     "spent": 351453.84565843083
+    }
+   },
+   "budget_set": 2101780.5,
+   "spent": 1014470.3154451139,
+   "warm_set": 1792297.5,
+   "warm_spent": 705054.954228417,
+   "cold_set": 309483.0,
+   "cold_spent": 309415.3612166969
+  },
+  "ts_holdout": {
+   "budget_cap": 2115000.0,
+   "by_audience": {
+    "broad": {
+     "set": 450717.5,
+     "spent": 450670.98434853903
+    },
+    "interest": {
+     "set": 352450.0,
+     "spent": 352374.6626171325
+    },
+    "lookalike": {
+     "set": 243710.0,
+     "spent": 243636.26316317377
+    },
+    "retarget": {
+     "set": 463417.5,
+     "spent": 259267.23073862307
+    },
+    "customers": {
+     "set": 433400.0,
+     "spent": 338519.5688430099
+    }
+   },
+   "budget_set": 1943695.0,
+   "spent": 1644468.7097104783,
+   "warm_set": 896817.5,
+   "warm_spent": 597786.799581633,
+   "cold_set": 1046877.5,
+   "cold_spent": 1046681.9101288454
+  }
+ }
+}

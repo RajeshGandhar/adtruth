@@ -3,76 +3,76 @@
  "runs": [
   {
    "scenario": "bakery_300",
-   "build_world_seconds": 0.067,
-   "thirty_days_seconds": 0.059,
-   "total_seconds": 0.125
+   "build_world_seconds": 0.066,
+   "thirty_days_seconds": 0.06,
+   "total_seconds": 0.126
   },
   {
    "scenario": "salon_500",
    "build_world_seconds": 0.065,
-   "thirty_days_seconds": 0.063,
-   "total_seconds": 0.128
+   "thirty_days_seconds": 0.062,
+   "total_seconds": 0.127
   },
   {
    "scenario": "newcafe_700",
-   "build_world_seconds": 0.09,
-   "thirty_days_seconds": 0.073,
+   "build_world_seconds": 0.089,
+   "thirty_days_seconds": 0.074,
    "total_seconds": 0.163
   },
   {
    "scenario": "clinic_800",
    "build_world_seconds": 0.105,
-   "thirty_days_seconds": 0.088,
-   "total_seconds": 0.193
+   "thirty_days_seconds": 0.102,
+   "total_seconds": 0.206
   },
   {
    "scenario": "restaurant_1000",
-   "build_world_seconds": 0.124,
-   "thirty_days_seconds": 0.103,
-   "total_seconds": 0.227
+   "build_world_seconds": 0.18,
+   "thirty_days_seconds": 0.106,
+   "total_seconds": 0.286
   },
   {
    "scenario": "coaching_1200",
-   "build_world_seconds": 0.16,
-   "thirty_days_seconds": 0.112,
-   "total_seconds": 0.273
+   "build_world_seconds": 0.144,
+   "thirty_days_seconds": 0.114,
+   "total_seconds": 0.258
   },
   {
    "scenario": "boutique_1500",
-   "build_world_seconds": 0.185,
-   "thirty_days_seconds": 0.147,
-   "total_seconds": 0.332
+   "build_world_seconds": 0.183,
+   "thirty_days_seconds": 0.151,
+   "total_seconds": 0.334
   },
   {
    "scenario": "gym_2000",
-   "build_world_seconds": 0.241,
-   "thirty_days_seconds": 0.185,
-   "total_seconds": 0.426
+   "build_world_seconds": 0.249,
+   "thirty_days_seconds": 0.206,
+   "total_seconds": 0.455
   },
   {
    "scenario": "showroom_2500",
-   "build_world_seconds": 0.302,
-   "thirty_days_seconds": 0.22,
-   "total_seconds": 0.522
+   "build_world_seconds": 0.311,
+   "thirty_days_seconds": 0.223,
+   "total_seconds": 0.534
   },
   {
    "scenario": "d2c_3000",
-   "build_world_seconds": 0.35,
-   "thirty_days_seconds": 0.277,
-   "total_seconds": 0.627
+   "build_world_seconds": 0.397,
+   "thirty_days_seconds": 0.285,
+   "total_seconds": 0.682
   },
   {
    "scenario": "sweets_5000",
-   "build_world_seconds": 0.41,
-   "thirty_days_seconds": 0.34,
-   "total_seconds": 0.75
+   "build_world_seconds": 0.458,
+   "thirty_days_seconds": 0.353,
+   "total_seconds": 0.811
   },
   {
    "scenario": "d2c_5000",
-   "build_world_seconds": 0.405,
-   "thirty_days_seconds": 0.386,
-   "total_seconds": 0.79
+   "build_world_seconds": 0.417,
+   "thirty_days_seconds": 0.383,
+   "total_seconds": 0.8
   }
  ],
- "measured": "slowest scenario (d2c_5000, five campaigns): 0.79 s including 0.41 s to build the world; limit 10 s"
+ "measured": "slowest scenario (sweets_5000, five campaigns): 0.81 s including 0.46 s to build the world; limit 10 s"
 }

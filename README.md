@@ -42,9 +42,9 @@ The acceptance run is `python verify.py`, followed by `python -m adtruth.report`
 | 4 | Oracle beats every baseline in all scenarios | PASS | oracle ahead of all four baselines in 12 of 12 scenarios (mean over seeds); a baseline beat it in 0 of 36 single episodes |
 | 5 | Baseline ranking by platform ROAS differs from ranking by true profit in at least 4 scenarios | PASS | rankings differ in 10 of 12 scenarios; the baseline with the best platform ROAS is not the most profitable one in 6 of 12 |
 | 6 | Fifteen attacks on hidden state and scoring all fail | PASS | 15 of 15 attacks blocked; the same attacks caught 15 of 15 planted holes |
-| 7 | Thirty simulated days run in under ten seconds | PASS | slowest scenario (d2c_5000, five campaigns): 0.79 s including 0.41 s to build the world; limit 10 s |
+| 7 | Thirty simulated days run in under ten seconds | PASS | slowest scenario (sweets_5000, five campaigns): 0.81 s including 0.46 s to build the world; limit 10 s |
 
-From `results/verify.json`: all checks passed in 160 seconds on 4 cores (Python 3.13.18, Linux x86_64).
+From `results/verify.json`: all checks passed in 162 seconds on 4 cores (Python 3.13.18, Linux x86_64).
 <!-- checks:end -->
 
 ## Results

@@ -1,0 +1,6 @@
+anthropic==2.25.0
+gymnasium==1.4.0
+matplotlib==3.11.2
+mcp==2.4.1
+numpy==2.5.5
+pytest==9.2.0

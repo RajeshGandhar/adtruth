@@ -218,8 +218,9 @@ class Simulator:
             "retarget": visited & ((t - self.last_seen_buy) > m.retarget_window),
             "customers": self.customer.copy(),
         }
+        signal = w.hotsig[min(t, w.T - 1)]        # reads after the last day reuse the last day
         self._feat = (F(m.b_visit) * visited + F(m.b_customer) * self.customer
-                      + F(m.b_hot) * w.hotsig[t] + w.score_static).astype(F)
+                      + F(m.b_hot) * signal + w.score_static).astype(F)
         self._cache_day = t
 
     def _outside(self, audience: str) -> float:

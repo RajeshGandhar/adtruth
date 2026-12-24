@@ -115,10 +115,27 @@ Phir `examples/minimal_agent.py` kholo. `audience="interest"` ko `audience="reta
 
 Platform ROAS wala column kaafi upar jayega. True ROAS wala column lagbhag wahin rahega. Bolo: "Maine agent ko un logon par laga diya jo waise bhi kharidne wale the. Report khush hai, dukaan ko kuch khaas nahin mila." Yeh salon wale scenario par saaf dikhta hai. Doosre scenario mein true ROAS bhi hil sakta hai, toh jo screen par aaye wahi bolo. Demo ke baad file wapas pehle jaisi kar dena.
 
+## Apne Windows PC par chalana
+
+Replay page ke liye kuch install nahin karna. Folder mein `web` ke andar `index.html` par double-click karo, woh browser mein khul jayega.
+
+Baaki sab ke liye Python 3.11 ya naya chahiye. Folder ke andar terminal kholo aur yeh chalao:
+
+```bat
+py -m venv .venv
+.venv\Scripts\python -m pip install -e ".[dev]"
+.venv\Scripts\python verify.py --fast
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m adtruth.evaluate --no-oracle --check results/benchmark.json
+```
+
+Is file mein jahan bhi command `python` se shuru hoti hai, Windows par wahan `.venv\Scripts\python` likho.
+
+Yeh project Linux par bana aur wahin check hua hai. Windows par ise abhi tak kisi ne nahin chalaya, toh pehli baar mein kuch toot sakta hai. Agar toote toh poora error copy karke rakho. Use theek karna khud interview ke liye ek achhi kahani hai.
+
 ## Interview se pehle yeh zaroor karo
 
-- Apni machine par `python verify.py --fast` aur `pytest -q` chalao. Yeh project Linux par bana aur wahin check hua hai. Windows par ise kisi ne nahin chalaya. Agar wahan kuch toote toh error sambhal kar rakho, woh theek karna khud ek achhi kahani hai.
-- Yeh bhi chalao: `python -m adtruth.evaluate --no-oracle --check results/benchmark.json`. Yeh batata hai ki aapki machine par wahi episodes nikalte hain ya nahin jo repository mein chhape hain. Agar saare match hon toh interview mein bol sakte ho ki result aapne khud dobara banaya hai.
-- `adtruth/sim.py` aur `adtruth/session.py` ek baar poora padho. Interviewer inhi do files mein se poochega.
+- Upar wali paanchon commands apni machine par chalao. Aakhri command batati hai ki aapki machine par wahi episodes nikalte hain ya nahin jo repository mein chhape hain. Agar saare match hon toh interview mein bol sakte ho ki result aapne khud dobara banaya hai.
+- `adtruth/sim.py` aur `adtruth/session.py` ek baar poora padho. Project ka asli kaam inhi do files mein hai, toh sawaal bhi zyadatar yahin se aayenge.
 - REPORT.md ka "What is weak or unknown" wala hissa yaad rakho. Apni kamzori khud batana sabse achha impression deta hai.
 - Result ko kabhi asli platform ke baare mein daava bana kar mat bolo. Hamesha bolo "is simulator mein".

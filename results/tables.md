@@ -1,6 +1,12 @@
-Results below were written by `python verify.py` and `python -m adtruth.report` (3 seeds per scenario, public salt).
+# Numbers for the documents
 
-**Acceptance checks**
+Written by `python -m adtruth.report`. Do not edit by hand.
+
+## headline
+
+Across four simple budget policies, 12 simulated shops and 3 seeds each, the ad platform reported **₹3.32 of sales for every ₹1 of sales the ads caused**. Going by the platform's report, the average policy was above break-even in 10 of 12 shops. In truth it was below break-even in 9 of 12.
+
+## checks
 
 | # | Check | Result | Measured |
 |---|---|---|---|
@@ -10,7 +16,13 @@ Results below were written by `python verify.py` and `python -m adtruth.report` 
 | 4 | Oracle beats every baseline in all scenarios | PASS | oracle ahead of all four baselines in 12 of 12 scenarios (mean over seeds); a baseline beat it in 0 of 36 single episodes |
 | 5 | Baseline ranking by platform ROAS differs from ranking by true profit in at least 4 scenarios | PASS | rankings differ in 10 of 12 scenarios; the baseline with the best platform ROAS is not the most profitable one in 6 of 12 |
 | 6 | Fifteen attacks on hidden state and scoring all fail | PASS | 15 of 15 attacks blocked; the same attacks caught 15 of 15 planted holes |
-| 7 | Thirty simulated days run in under ten seconds | PASS | slowest scenario (d2c_5000, five campaigns): 0.75 s including 0.39 s to build the world; limit 10 s |
+| 7 | Thirty simulated days run in under ten seconds | PASS | slowest scenario (d2c_5000, five campaigns): 0.79 s including 0.41 s to build the world; limit 10 s |
+
+From `results/verify.json`: all checks passed in 160 seconds on 4 cores (Python 3.13.18, Linux x86_64).
+
+## results
+
+From `results/benchmark.json`: 3 seeds per scenario, public salt. Rupees are simulated.
 
 **True incremental profit over 30 days, mean over seeds**
 
@@ -30,6 +42,20 @@ Results below were written by `python verify.py` and `python -m adtruth.report` 
 | Online store with a large loyal base (₹5,000/day) | -₹11,502 | -₹3,573 | -₹16,246 | -₹2,603 | ₹62,833 | ₹50,108 |
 | **All twelve** | **-₹101,688** | **-₹56,673** | **-₹55,627** | **-₹89,016** | **₹308,647** | **₹126,999** |
 
+The oracle searches with full knowledge of its own seed. The last column replays the plan it found on a different seed of the same scenario, where it kept ₹126,999 of ₹308,647 (41%). The rest of the oracle's lead is hindsight.
+
+**Scoreboard: all twelve scenarios, per 30-day episode, mean over seeds and summed over scenarios**
+
+| Policy | True profit | Regret against oracle | Ad spend | Platform ROAS | True ROAS | Credit-taking gap |
+|---|---|---|---|---|---|---|
+| Even split | -₹101,688 | ₹410,335 | ₹669,324 | 6.17 | 2.15 | ₹2,687,178 |
+| Chase platform ROAS | -₹56,673 | ₹365,320 | ₹475,014 | 7.70 | 2.25 | ₹2,590,613 |
+| Thompson sampling on platform data | -₹55,627 | ₹364,274 | ₹338,157 | 9.53 | 2.11 | ₹2,506,477 |
+| Thompson sampling with holdout tests | -₹89,016 | ₹397,663 | ₹548,156 | 6.42 | 2.11 | ₹2,363,969 |
+| Oracle (sees the truth) | ₹308,647 | ₹0 | ₹267,609 | 9.79 | 5.29 | ₹1,204,929 |
+
+Credit-taking gap is sales the platform reported minus sales the ads caused. Break-even ROAS differs by shop, from 1.67 to 5.56, so the pooled ROAS columns describe the report and are not a profit test.
+
 **Which baseline looks best, and which one is best**
 
 | Scenario | Best platform ROAS | Best true profit | Same? |
@@ -47,4 +73,31 @@ Results below were written by `python verify.py` and `python -m adtruth.report` 
 | Famous sweet shop, festival and rival | Thompson sampling on platform data (11.0) | Thompson sampling on platform data (₹6,084) | yes |
 | Online store with a large loyal base | Thompson sampling on platform data (13.6) | Thompson sampling with holdout tests (-₹2,603) | no |
 
-Across the four baselines the platform reported ₹43,583,164 of sales and ads caused ₹13,138,455: ₹3.32 reported per ₹1 caused. In 1 of 12 scenarios the platform reported less than ads caused. The average baseline's true return was under break-even in 9 of 12 scenarios, while the reported return was over break-even in 10.
+Across the four baselines the platform reported ₹43,583,164 of sales and ads caused ₹13,138,455: ₹3.32 reported per ₹1 caused. In 1 of 12 scenarios the platform reported less than ads caused.
+
+## seeds
+
+| | Acceptance run | Run with more seeds |
+|---|---|---|
+| Seeds per scenario | 3 | 10 |
+| Sales reported per ₹1 of sales caused, four baselines | ₹3.32 | ₹3.25 |
+| Scenarios where the two rankings of baselines differ | 10 of 12 | 10 of 12 |
+| Scenarios where the top baseline differs | 6 of 12 | 6 of 12 |
+| Scenarios where the oracle is ahead of every baseline | 12 of 12 | 12 of 12 |
+| Single episodes where a baseline beat the oracle | 0 of 36 | 0 of 120 |
+| True profit, all twelve: Even split | -₹101,688 | -₹101,149 |
+| True profit, all twelve: Chase platform ROAS | -₹56,673 | -₹56,147 |
+| True profit, all twelve: Thompson sampling on platform data | -₹55,627 | -₹43,878 |
+| True profit, all twelve: Thompson sampling with holdout tests | -₹89,016 | -₹79,780 |
+| True profit, all twelve: Oracle (sees the truth) | ₹308,647 | ₹304,490 |
+| True profit, all twelve: Oracle plan on another seed | ₹126,999 | ₹100,326 |
+
+From `results/benchmark.json` and `results/benchmark_10seeds.json`, both made with the same code and the same public salt. The acceptance checks are defined on the first column. The second was added to see what holds with more seeds.
+
+## holdout
+
+From `results/holdout_trials.json`: 200 seeded tests, 200 with a usable result. The 95% interval held the true lift in 192. In 5 of the 200 no orders were recorded in either group, so the interval is the single point zero; the true lift was zero in 5 of those 5. Without them the interval held the truth in 187 of 195. In those 195 tests the ads truly added orders 150 times. The interval sat entirely above zero 22 times (the true lift was positive in 21 of them), included zero 172 times, and sat entirely below zero once.
+
+## budget
+
+From `results/budget_use.json`, 12 scenarios and 3 seeds each: an even split sets 40% of its budget on the two audiences that already know the shop, recent site visitors and past customers. Chase platform ROAS set 69% there and Thompson sampling on platform data 85%. Those audiences are small. Of the budget set on them, 87% was spent under an even split, 53% under Chase platform ROAS and 39% under Thompson sampling on platform data. Budgets set on the three cold audiences were spent in full by every baseline (to within 0.02%). Total spend per policy agrees with the scoreboard above.

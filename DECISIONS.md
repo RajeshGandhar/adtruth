@@ -20,25 +20,37 @@ None of the numbers in `adtruth/params.py` or `adtruth/scenarios.py` comes from 
 account. I set them by looking only at descriptive outputs of single test campaigns, and
 I aimed for ranges that practitioners commonly quote:
 
-| Output | Where it landed (3 seeds, 12 scenarios) |
+| Output of one test campaign on a third of the budget | Range across the 12 scenarios |
 |---|---|
 | Cost per 1,000 impressions, conversion campaigns | ₹127 to ₹250 |
-| Cost per 1,000 impressions, reach campaigns | ₹51 to ₹69 |
-| Click rate | 0.4% to 1.3% |
-| Platform ROAS, one prospecting campaign on a third of the budget | 1.2 to 21 |
-| Platform ROAS, one retargeting campaign | 4 to 23 |
-| True incremental ROAS, same campaigns | 1.0 to 5.2 |
-| Share of impressions shown to people outside the shop's market, broad conversion campaign | 31% to 60% |
+| Cost per 1,000 impressions, reach campaign on the broad audience | ₹51 to ₹69 |
+| Click rate, conversion campaigns | 0.28% to 0.90% |
+| Platform ROAS, prospecting (broad, interest, lookalike) | 1.2 to 21.2 |
+| Platform ROAS, retargeting | 4.4 to 23.3 |
+| Platform ROAS, past customers | 4.0 to 23.6 |
+| True incremental ROAS, prospecting | 1.0 to 5.2 |
+| True incremental ROAS, retargeting | 1.3 to 3.1 |
+| True incremental ROAS, past customers | 1.0 to 3.1 |
+| Share of impressions shown outside the shop's market, broad conversion campaign | 31% to 60% |
 
-These came from `/tmp` scratch scripts during development and are not benchmark results.
-The numbers a reader should rely on are the ones `verify.py` and `evaluate.py` write to
-`results/`.
+`python -m adtruth.describe` writes this table's numbers to
+`results/market_description.json` (three seeds pooled per cell). While setting the numbers
+I used scratch scripts that computed the same things. The repo script reproduces what I
+saw then, with one exception: my scratch notes had the click rate at 0.4% to 1.3%. I
+could not reconstruct how that figure was computed, so the script's definition (clicks
+over all impressions, including those shown outside the market) is the one that stands.
+
+These numbers describe the simulated market. They are not benchmark results and they are
+not forecasts for any real shop.
 
 What I looked at while setting them: the table above, plus whether at least one simple
 plan made money in most scenarios and whether spending the whole budget on one audience
 lost money in most. What I did not look at: any baseline policy, the oracle, or the
 ranking comparison in acceptance check 5. None of that code existed when the numbers
-were frozen (the commit that adds this file).
+were frozen, in commit `d5d3680`. Since then
+`git diff d5d3680 HEAD -- adtruth/params.py adtruth/scenarios.py` shows only text: the
+`brief` each agent is told, and one story sentence corrected to match its number
+(decision 10).
 
 ## 3. Most of the town is a pool, not people
 
@@ -69,3 +81,85 @@ online stores and lower for shops that mostly sell in person. So the platform ca
 more sales than ads caused (credit for organic buyers) and also see fewer sales than
 ads caused (orders it cannot track). Both happen in this benchmark, and both are
 reported.
+
+## 6. The oracle is a search with hindsight, and it is reported as that
+
+`oracle.py` knows the world it plays in. It tries plans by running the real simulator and
+keeps the best one: every audience with either objective at five budget levels, then
+combinations by coordinate ascent, then finer budgets, the second-best creative and three
+ten-day phases with their own budget multipliers. The plan it finds is then played
+through the public API, so it is a legal plan with a true score.
+
+Two limits follow, and both are stated wherever the oracle's numbers appear:
+
+- It is a lower bound on the best possible plan. The search is not exhaustive.
+- It is an upper reference for agents, not a target. It knows which days were lucky.
+  `evaluate.py` replays each oracle plan on a different seed of the same scenario and
+  reports that number next to the oracle's own (`results/tables.md`).
+
+The search is not started from any baseline's choices, so acceptance check 4 can fail: a
+baseline could find a plan the search missed. `verify.py` reports how often that
+happened.
+
+## 7. What "the agent cannot read hidden state" covers
+
+- One door. `Session.call(method, params)` is the only way in. It checks every field's
+  type and range, refuses unknown methods and unknown fields, and builds every reply
+  from a fixed list of public values.
+- Another process for agents that are not trusted. `protocol.serve` starts the agent in
+  an empty folder with a clean environment and talks to it over a pipe, with limits on
+  line size, number of calls and time. A watchdog ends the agent at the time limit even
+  if the referee is blocked writing to it.
+- Seeds come from a salt. The code is public, so anyone who knows a seed can rebuild the
+  truth. Results in this repository use a public salt so they can be reproduced. To test
+  an agent you do not trust, give `--salt-file` a secret it has never seen.
+
+Not covered, and said so in the README: an agent running as the same operating-system
+user can attack the referee process itself, and an agent inside the same Python process
+(the Gymnasium env, `LocalClient`) can read any object. For a hostile agent, run the
+referee in a container or as another user.
+
+The red-team suite also runs every attack against a server with one hole planted for it.
+If the suite ever stops noticing a planted hole, check 6 fails. A check that cannot fail
+proves nothing.
+
+## 8. Baselines are simple, and were not optimised
+
+Each baseline is a few lines with settings chosen by reasoning: review every three days,
+move a fifth of a budget, ten-day tests on 30% of an audience. I ran trial benchmarks
+while writing them, to fix bugs and to see that each did what its description says, so
+they are not blind to the simulator. No grid search or tuning loop was run on them.
+
+`policies.py` changed once after the first full results, to fix a crash (decision 10).
+The fix changes no decision rule, and the acceptance run's 144 baseline episodes came
+out identical before and after it.
+
+Thompson sampling with holdout tests does not beat the simpler baselines in total. I
+left that as it is. At these budgets a ten-day test on one audience is noisy and costs
+sales, and turning measured lift into profit is the problem this benchmark poses.
+
+## 9. The replay page and the chart: form first, colour last
+
+The headline chart is a dot plot of two ratios per scenario on one axis, because the
+claim is a comparison of two numbers of the same unit. The replay page draws both sales
+lines on one rupee axis and shades the gap between them. Neither uses a second y-axis.
+Colours are two fixed series colours, checked for colour-blind separation and contrast
+on both the light and the dark surface with a palette validator before use. Orange on
+white is under 3:1 contrast, so the page always shows direct labels and offers the same
+numbers as a table.
+
+## 10. Small corrections after the freeze
+
+- The `d2c_5000` story said one person in five had bought before. The frozen number is
+  `customer_frac=0.14`, about one in seven. I corrected the sentence, not the number.
+- Running ten seeds instead of three crashed the chase-ROAS baseline on two episodes
+  of `gym_2000`: moving budgets in steps had summed to ₹2000.0000000000002, a hair over
+  the cap, and the API rightly refused it. The baseline now clamps a budget to the cap.
+  The same run showed that an API refusal inside a worker process hung the benchmark
+  instead of reporting the error, because the exception could not be pickled. Fixed.
+- The referee could be stalled by an agent that sent requests and never read the
+  replies. The fifteen attacks did not include this. It is fixed with a watchdog and
+  covered by `tests/test_run.py`.
+- `protocol.serve` used POSIX-only calls. It now reads the pipe on a thread and has a
+  Windows branch for stopping the agent. The Windows branch has not been run by me; the
+  CI file runs the tests and the fast checks on Windows and Linux.

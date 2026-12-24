@@ -2,20 +2,41 @@
 
 ## Architecture
 
+This list was the plan. It is kept in step with the code as built: the oracle moved out
+of `policies.py`, and the numbers, seeds, checks and reporting each got a file.
+
 ```
-world.py     exogenous randomness: people, in-market spells, prices, all uniform draws.
-             Also runs the no-ads world once. Nothing here depends on the agent.
-sim.py       the with-ads world: auction, delivery, clicks, purchases, attribution,
-             holdouts, truth accounting. Privileged. Holds hidden state.
-session.py   the only door for agents: validated dict-in, dict-out calls. Never returns truth.
-protocol.py  JSON lines over pipes, so an untrusted agent lives in another process.
-env.py       Gymnasium wrapper (client side of the pipe).
-mcp_server.py  the same calls as MCP tools.
-policies.py  four baselines that use only the session, and the clairvoyant oracle.
-evaluate.py  runs policies on scenarios and seeds, writes results/.
-redteam.py   15 attacks, plus the same attacks against a deliberately leaky server.
-replay.py    builds the static replay page data.
-verify.py    the seven acceptance checks.
+adtruth/
+  params.py      the frozen market numbers.
+  scenarios.py   the twelve scenarios.
+  seeds.py       episode seeds from a salt.
+  world.py       exogenous randomness: people, in-market spells, prices, all uniform draws.
+                 Also runs the no-ads world once. Nothing here depends on the agent.
+  sim.py         the with-ads world: auction, delivery, clicks, purchases, attribution,
+                 holdouts, truth accounting. Privileged. Holds hidden state.
+  session.py     the only door for agents: validated dict-in, dict-out calls. Never returns
+                 truth. The referee, which does, also lives here.
+  protocol.py    JSON lines over pipes, so an untrusted agent lives in another process.
+  client.py      the two ways to reach a session: in this process, or down the pipe.
+  run.py         scores an agent that runs as its own process.
+  env.py         Gymnasium wrapper.
+  mcp_server.py  the same calls as MCP tools.
+  llm_agent.py   a Claude tool loop with a cost cap. Not run for this release.
+  policies.py    four baselines that use only the public calls.
+  oracle.py      the clairvoyant search. Privileged.
+  evaluate.py    runs policies on scenarios and seeds, writes results/.
+  attacker.py    the attacking agent used by the red team.
+  redteam.py     15 attacks, plus the same attacks against a deliberately leaky server.
+  checks.py      the seven acceptance checks as functions.
+  describe.py    measures the market description quoted in DECISIONS.md.
+  budget_use.py  measures where each baseline's budget went.
+  replay.py      builds the replay page data.
+  report.py      turns results/ into the chart and the numbers in the documents.
+verify.py        runs the seven checks.
+examples/        a minimal agent that imports nothing from this repository.
+web/             the static replay page.
+tests/           pytest suite.
+results/         everything the scripts wrote.
 ```
 
 ## Why truth is exact

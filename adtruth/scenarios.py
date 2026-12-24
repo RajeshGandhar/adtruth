@@ -78,7 +78,7 @@ SCENARIOS: dict[str, Scenario] = {s.key: s for s in [
        brief="A well-known sweet shop. A festival falls on days 16 to 22.",
        events=(Event("rival", 10, 29, 1.5), Event("festival", 16, 22, 3.0))),
     _S("d2c_5000", "Online store with a large loyal base",
-       "An online store where one person in five has bought before and many come back unprompted.",
+       "An online store where about one person in seven has bought before and many come back unprompted.",
        daily_budget=5000, population=80000, aov=1100, margin=0.40,
        enter_rate=0.008, h_hot=0.05, awareness=0.06, customer_frac=0.14, track_rate=0.85,
        brief="An online store with many repeat buyers."),

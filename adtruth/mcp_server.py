@@ -81,7 +81,7 @@ def build_server(session: Session, result_file: str | None = None) -> MCPServer:
         """Run the ads for one day."""
         out = call("advance_day")
         if out.get("done") and result_file:
-            with open(result_file, "w", encoding="utf-8") as f:
+            with open(result_file, "w", encoding="utf-8", newline="\n") as f:
                 json.dump(Referee(session).finish(), f, indent=1)
         return out
 

@@ -2,6 +2,9 @@
 
 A running record of choices that shape the results. Newest at the bottom.
 
+Written during the build by the model that wrote the code (Claude Fable 5.2 in Claude Code).
+"I" in this file is the model.
+
 ## 1. Ground truth comes from two worlds that share their dice
 
 Every person-day has one set of random draws, made before any ad is bought (`world.py`).

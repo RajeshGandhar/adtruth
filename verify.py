@@ -27,7 +27,7 @@ FAST_SCENARIOS = ["bakery_300", "salon_500", "newcafe_700", "clinic_800", "resta
 
 def save(name: str, obj) -> None:
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
-    with open(os.path.join(ROOT, "results", name), "w", encoding="utf-8") as f:
+    with open(os.path.join(ROOT, "results", name), "w", encoding="utf-8", newline="\n") as f:
         json.dump(obj, f, indent=1)
 
 

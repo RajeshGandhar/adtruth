@@ -33,3 +33,27 @@ def test_budget_use_adds_up():
     got = episode(world("salon_500", 0), even_split)
     assert sum(v["set"] for v in got.values()) == pytest.approx(scn.daily_budget * scn.days)
     assert all(0 <= v["spent"] <= v["set"] + 1e-6 for v in got.values())
+
+
+def test_published_episodes_come_out_the_same_here(tmp_path):
+    # The same check a reader can run: python -m adtruth.evaluate --no-oracle --check results/benchmark.json
+    import json
+    import os
+
+    from adtruth.evaluate import compare, run_benchmark
+    published = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "benchmark.json")
+    res = run_benchmark(["bakery_300"], 1, PUBLIC_SALT, False, 1)
+    got = compare(res, published)
+    assert (got["episodes"], got["close"]) == (4, 4) and got["first_difference"] is None
+
+    with open(published, encoding="utf-8") as f:
+        doctored = json.load(f)
+    for e in doctored["episodes"]:
+        if (e["scenario"], e["seed_index"]) == ("bakery_300", 0):
+            # a real change in one episode, and float dust in the others
+            e["true_incremental_profit"] *= 1.5 if e["policy"] == "even_split" else 1 + 1e-13
+    path = tmp_path / "doctored.json"
+    path.write_text(json.dumps(doctored), encoding="utf-8")
+    got = compare(res, str(path))
+    assert (got["episodes"], got["identical"], got["close"]) == (4, 0, 3)
+    assert got["first_difference"]["episode"] == ("bakery_300", 0, "even_split")

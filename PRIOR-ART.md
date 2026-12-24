@@ -2,6 +2,8 @@
 
 Checked on 2026-12-24. Each entry says what the work does, what it does well, and what it leaves open.
 
+The search was done by the model that built this repository (Claude Fable 5.2 in Claude Code). "I" in this file is the model.
+
 | Work | What it is | What it does well | What it leaves open |
 | --- | --- | --- | --- |
 | [Business Arena](https://arxiv.org/abs/2608.08621) (2026) | LLM agents run a cross-border B2B shop in a simulated marketplace. | Full business loop: sourcing, pricing, ads, cash flow. | Ads are scored on full-funnel ROAS and ROI. The paper does not describe a counterfactual, a holdout or attribution bias. |

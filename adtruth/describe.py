@@ -85,7 +85,7 @@ def main() -> None:
     console_utf8()
     out = describe()
     path = os.path.join(ROOT, "results", "market_description.json")
-    with open(path, "w", encoding="utf-8") as f:
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, indent=1)
     for k, (lo, hi) in out["ranges"].items():
         print(f"{k:40s} {lo:>10} to {hi}")

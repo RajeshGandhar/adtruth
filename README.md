@@ -14,7 +14,7 @@ Everything here is simulated. The numbers that drive the simulator are assumptio
 
 ## Try it
 
-You need Python 3.11 or newer. It was built on Python 3.13 on Linux.
+You need Python 3.11 or newer. It was built on Python 3.13 on Linux and checked again in a fresh clone on Python 3.11. It has not been run on Windows or macOS.
 
 ```bash
 python -m venv .venv
@@ -22,6 +22,8 @@ source .venv/bin/activate            # on Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
 python verify.py --fast              # a quick smoke run of the seven checks
+python -m adtruth.evaluate --no-oracle --check results/benchmark.json
+                                     # do the published episodes come out the same on your machine?
 python -m adtruth.run --agent "python examples/minimal_agent.py"
 ```
 
@@ -214,7 +216,7 @@ Days are counted from 0. The agent is told about festivals, as a shop owner woul
 - **Per-scenario rankings are noisy.** The table under "With more seeds" shows what moves.
 - **Truth is for all ads together.** The simulator does not split caused sales by campaign.
 - **It is one stylised platform.** No bidding strategy beyond budget, audience, creative and objective, no creative generation, and people outside the shop's market never convert.
-- **Not run by me:** the Claude model evaluation (no API key), the CI workflow (nothing has been pushed), and anything on Windows. The CI file runs the tests and fast checks on both Linux and Windows.
+- **Not run:** the Claude model evaluation (no API key), the CI workflow (nothing has been pushed), and anything on Windows. The CI file runs the tests and fast checks on both Linux and Windows.
 
 ## Threat model
 
@@ -234,7 +236,7 @@ What is not covered: an agent running as the same operating-system user can atta
 | [Gordon et al. 2019](https://www.kellogg.northwestern.edu/academics-research/research/detail/2019/a-comparison-of-approaches-to-advertising-measurement-evidence-from/) | Experiments at Facebook compared with observational estimates | The finding this simulator is built on, turned into a test bench |
 | [mcp-meta-ads-incrementality](https://github.com/mharnett/mcp-meta-ads-incrementality) | Shows Meta's incremental attribution to agents on real accounts | Ground truth, so decisions can be scored exactly |
 
-[PRIOR-ART.md](PRIOR-ART.md) has the longer version and says what I searched for and did not find.
+[PRIOR-ART.md](PRIOR-ART.md) has the longer version and says what was searched for and not found.
 
 ## How this was built and checked
 

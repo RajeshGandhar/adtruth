@@ -2,6 +2,9 @@
 
     python -m adtruth.evaluate                 # 12 scenarios, 3 seeds, public salt
     python -m adtruth.evaluate --seeds 5 --out results/benchmark.json
+    python -m adtruth.evaluate --no-oracle --check results/benchmark.json
+                                               # writes nothing: do the published episodes
+                                               # come out the same on this machine?
 
 Scores use the truth, which only this trusted harness can read.
 """
@@ -163,6 +166,39 @@ def run_benchmark(scenarios=None, seeds: int = 3, salt: bytes = PUBLIC_SALT, wit
             "summary": summarize(episodes), "episodes": episodes}
 
 
+def _close(x, y, rel: float = 1e-9) -> bool:
+    """Equal, or numbers that differ by less than one part in a billion."""
+    if isinstance(x, float) and isinstance(y, (int, float)) or isinstance(y, float) and isinstance(x, (int, float)):
+        return abs(x - y) <= rel * max(1.0, abs(x), abs(y))
+    if isinstance(x, dict) and isinstance(y, dict):
+        return x.keys() == y.keys() and all(_close(x[k], y[k], rel) for k in x)
+    if isinstance(x, list) and isinstance(y, list):
+        return len(x) == len(y) and all(_close(p, q, rel) for p, q in zip(x, y))
+    return x == y
+
+
+def compare(res: dict, path: str) -> dict:
+    """Set the episodes of this run against the same episodes in a results file."""
+    with open(path, encoding="utf-8") as f:
+        other = json.load(f)
+
+    def key(e):
+        return e["scenario"], e["seed_index"], e["policy"]
+
+    theirs = {key(e): e for e in other["episodes"]}
+    ours = [e for e in res["episodes"] if key(e) in theirs]
+    if res["meta"]["seeds_per_scenario"] != other["meta"]["seeds_per_scenario"]:
+        # which seed the oracle's plan is replayed on depends on how many seeds there are
+        ours = [e for e in ours if e["policy"] != "oracle_plan_other_seed"]
+    first = None
+    for e in ours:
+        if not _close(e, theirs[key(e)]) and first is None:
+            first = {"episode": key(e), "values": {k: (v, theirs[key(e)].get(k)) for k, v in e.items()
+                                                   if not _close(v, theirs[key(e)].get(k))}}
+    return {"episodes": len(ours), "identical": sum(e == theirs[key(e)] for e in ours),
+            "close": sum(_close(e, theirs[key(e)]) for e in ours), "first_difference": first}
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--seeds", type=int, default=3)
@@ -171,6 +207,8 @@ def main(argv=None) -> None:
     ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--salt-file", default=None, help="file holding a private salt; default is the public salt")
     ap.add_argument("--out", default="results/benchmark.json")
+    ap.add_argument("--check", metavar="FILE", default=None,
+                    help="write nothing; compare the episodes with this results file, value for value")
     a = ap.parse_args(argv)
     console_utf8()
     salt = PUBLIC_SALT
@@ -179,8 +217,17 @@ def main(argv=None) -> None:
             salt = f.read().strip()
     res = run_benchmark(a.scenarios, a.seeds, salt, not a.no_oracle, a.workers,
                         progress=lambda n, m: print(f"  {n}/{m} scenario-seed cells done", flush=True))
+    if a.check:
+        got = compare(res, a.check)
+        print(f"{got['identical']} of {got['episodes']} episodes identical to {a.check}")
+        if got["close"] > got["identical"]:
+            print(f"{got['close']} of {got['episodes']} agree to within one part in a billion. Differences that "
+                  f"small come from the processor's floating-point arithmetic, not from the simulator.")
+        if got["first_difference"]:
+            print("first real difference:", got["first_difference"])
+        raise SystemExit(0 if got["episodes"] and got["close"] == got["episodes"] else 1)
     os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-    with open(a.out, "w", encoding="utf-8") as f:
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
         json.dump(res, f, indent=1)
     s = res["summary"]
     print(f"wrote {a.out} in {res['meta']['seconds']}s")

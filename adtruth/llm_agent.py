@@ -100,7 +100,7 @@ class Spend:
     def save(self) -> None:
         os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
         tmp = self.path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
             json.dump({"cap_usd": self.cap, "spent_usd": round(self.spent, 6), "requests": self.requests}, f, indent=1)
         os.replace(tmp, self.path)
 
@@ -186,7 +186,7 @@ def main(argv=None) -> int:
 
     def write(obj):
         os.makedirs(os.path.dirname(a.out), exist_ok=True)
-        with open(a.out, "w", encoding="utf-8") as f:
+        with open(a.out, "w", encoding="utf-8", newline="\n") as f:
             json.dump(obj, f, indent=1)
 
     if not a.run or not os.environ.get("ANTHROPIC_API_KEY"):

@@ -8,7 +8,7 @@ import time
 from adtruth.evaluate import run_policy
 from adtruth.policies import even_split
 from adtruth.protocol import serve
-from adtruth.run import agent_command, run_episode
+from adtruth.run import agent_command, run_episode, split_command
 from adtruth.scenarios import SCENARIOS
 from adtruth.seeds import PUBLIC_SALT, episode_seed
 from adtruth.session import Session
@@ -52,6 +52,12 @@ def test_agent_command_uses_this_python_and_absolute_file_paths(tmp_path, monkey
     cmd = agent_command("python mine.py --flag")
     assert cmd[0] == PY and os.path.isabs(cmd[1]) and cmd[2] == "--flag"
     assert agent_command("node agent.js") == ["node", "agent.js"]
+
+
+def test_windows_command_lines_keep_backslashes_and_lose_their_quotes():
+    assert split_command(r'python "C:\My Agents\a.py" --x', posix=False) == ["python", r"C:\My Agents\a.py", "--x"]
+    assert split_command(r"python agents\a.py", posix=False) == ["python", r"agents\a.py"]
+    assert split_command('python "my agent.py"', posix=True) == ["python", "my agent.py"]
 
 
 def test_a_silent_agent_is_stopped_at_the_time_limit():

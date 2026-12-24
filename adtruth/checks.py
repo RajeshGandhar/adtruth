@@ -40,7 +40,8 @@ def check_determinism(pairs=(("salon_500", "chase_roas"), ("boutique_1500", "ts_
                 env = dict(os.environ, PYTHONHASHSEED=str(run), PYTHONPATH=ROOT)
                 subprocess.run([sys.executable, "-m", "adtruth.replay", "--scenario", scenario,
                                 "--policy", policy, "--out", out], check=True, env=env, cwd=tmp)
-                data = open(out, "rb").read()
+                with open(out, "rb") as f:
+                    data = f.read()
                 digests.append(hashlib.sha256(data).hexdigest())
             same += digests[0] == digests[1]
             size += len(data)

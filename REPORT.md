@@ -194,9 +194,9 @@ After the first full results:
   identical before and after.
 - An agent that sent requests and never read the replies could stall the referee
   forever. None of the fifteen attacks tried this. Fixed with a watchdog and a test.
-- The pipe code only worked on Linux and macOS. It now has a Windows branch, which I
-  could not run.
-- One scenario's story sentence disagreed with its number, and one figure in my
+- The pipe code only worked on Linux and macOS. It now has a Windows branch, which has
+  not been run.
+- One scenario's story sentence disagreed with its number, and one figure in the
   calibration notes could not be reproduced (DECISIONS.md, 2 and 10).
 
 ## What is weak or unknown
@@ -215,6 +215,20 @@ After the first full results:
   process, and not from a desktop MCP client.
 - **The replay page was tested in headless Chromium only**, at desktop and phone widths,
   in both themes, across every scenario and policy.
+
+## What was checked beyond the seven checks
+
+- **A fresh clone on another Python.** The repository was cloned into an empty folder,
+  installed with `pip install -e ".[dev]"` on Python 3.11 with an older numpy than the
+  one used for the results, and the test suite, the fast checks and the example agent
+  were run there. The baseline episodes of the acceptance run came out identical, value
+  for value. `python -m adtruth.evaluate --no-oracle --check results/benchmark.json`
+  repeats that comparison on any machine.
+- **The code after the last fixes.** `verify.py` was run again on the final code. Every
+  episode of the acceptance run matched the earlier run, and the rebuilt replay data
+  differed from the earlier file in one story sentence only.
+- **The documents against the results.** A test fails if a marked block in README.md or
+  REPORT.md differs from what `adtruth/report.py` builds from `results/`.
 
 ## What was not run
 
@@ -239,4 +253,5 @@ python -m adtruth.llm_agent --run                 # records "not run" without an
                                                   # With a key it spends real money, capped at 5 dollars.
 python -m adtruth.report                          # chart, tables, and the blocks above
 pytest -q
+python -m adtruth.evaluate --no-oracle --check results/benchmark.json   # same episodes on your machine?
 ```

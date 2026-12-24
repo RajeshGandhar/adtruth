@@ -6,7 +6,7 @@ Result ke number is file mein jaan-boojhkar nahin likhe. Number hamesha README.m
 
 ## Ek line mein
 
-"Ad platform woh sales bhi apne naam likh leta hai jo ads ke bina bhi ho jaati. Maine ek simulator banaya jisme har sale ka asli kaaran pata hota hai, taaki ad chalane wale AI agent ko us sale par score kiya ja sake jo usne sach mein paida ki."
+"Ad platform woh sales bhi apne naam likh leta hai jo ads ke bina bhi ho jaati. Maine Claude Code ke saath ek simulator banaya jisme har sale ka asli kaaran pata hota hai, taaki ad chalane wale AI agent ko us sale par score kiya ja sake jo usne sach mein paida ki."
 
 ## Yeh kaise kaam karta hai
 
@@ -32,20 +32,22 @@ Result ke number is file mein jaan-boojhkar nahin likhe. Number hamesha README.m
 
 ## Paanch sabse mushkil faisle
 
+Yeh faisle build ke dauran Claude Code ne liye, aur DECISIONS.md mein likhe hain. Aapka kaam inhe samajhna aur apne shabdon mein samjhana hai. Interview mein bolo "project mein yeh faisla isliye liya gaya". "Maine socha" tabhi bolo jab woh sach ho.
+
 **1. Sach ko "exact" kaise banaya jaye.**
-Aam tareeka yeh hota ki ads ke saath aur ads ke bina alag-alag random duniya chalao aur average ka fark lo. Usme noise hota hai, aur ek akeli sale ke baare mein kuch nahin keh sakte. Maine dono duniya mein wahi random numbers rakhe, aur ad ko sirf chance badhane diya. Isse har sale ke baare mein pata hai ki woh ad se hui ya waise bhi hoti. Iska seedha test check 2 hai: ad ka asar zero karo toh ads se hui sales bilkul zero aani chahiye, aur aati hain. Shuru mein yeh zero nahin, ek bahut chhota minus number aa raha tha, kyonki main dono duniya ka revenue jodne ke baad ghata raha tha. Ab ledger badhe hue aur ghate hue orders seedhe ginta hai.
+Aam tareeka yeh hota ki ads ke saath aur ads ke bina alag-alag random duniya chalao aur average ka fark lo. Usme noise hota hai, aur ek akeli sale ke baare mein kuch nahin keh sakte. Is project mein dono duniya mein wahi random numbers rakhe gaye, aur ad ko sirf chance badhane diya gaya. Isse har sale ke baare mein pata hai ki woh ad se hui ya waise bhi hoti. Iska seedha test check 2 hai: ad ka asar zero karo toh ads se hui sales bilkul zero aani chahiye, aur aati hain. Shuru mein yeh zero nahin, ek bahut chhota minus number aa raha tha, kyonki code dono duniya ka revenue jodne ke baad ghata raha tha. Ab ledger badhe hue aur ghate hue orders seedhe ginta hai.
 
 **2. Report ka jhukaav asli jaisa ho, par haath se set kiya hua na ho.**
-Sabse bada khatra yeh tha ki main number tab tak ghumata rahun jab tak mann-pasand result na aa jaye. Isliye market ke number pehle tay kiye, aur ek commit mein freeze kar diye, pehle poore result dekhne se pehle. Uske baad `params.py` aur `scenarios.py` mein sirf text badla hai. Yeh `git diff` se koi bhi check kar sakta hai, aur DECISIONS.md mein likha hai. Freeze se pehle ek badi galti pakdi thi: ek campaign roz aadhe market tak pahunch raha tha aur lagbhag har organic sale apne naam kar raha tha. Asli chhote budget aisa nahin karte. Isliye maine un logon ka ek pool joda jo dukaan ke market se bahar hain, ad dekhte hain par kabhi kharidte nahin.
+Sabse bada khatra yeh tha ki number tab tak ghumaye jayen jab tak mann-pasand result na aa jaye. Isliye market ke number pehle tay hue, aur ek commit mein freeze kar diye gaye, pehle poore result dekhne se pehle. Uske baad `params.py` aur `scenarios.py` mein sirf text badla hai. Yeh `git diff` se koi bhi check kar sakta hai, aur DECISIONS.md mein likha hai. Freeze se pehle ek badi galti pakdi gayi thi: ek campaign roz aadhe market tak pahunch raha tha aur lagbhag har organic sale apne naam kar raha tha. Asli chhote budget aisa nahin karte. Isliye un logon ka ek pool joda gaya jo dukaan ke market se bahar hain, ad dekhte hain par kabhi kharidte nahin.
 
 **3. Holdout test ko imaandaar banana.**
 Pehle version mein retargeting ka test galat jawab deta tha. Ads khud naye site visitors banate hain, aur woh sirf test group mein jud rahe the. Isse dono groups barabar nahin rehte the. Ab test pehle din hi apni population fix kar leta hai. Check 3 mein 200 tests hain. Har test ka sach usi duniya ko dobara chalakar nikala jata hai, jisme us campaign ko test ke dinon mein band rakha jata hai. Phir dekha jata hai ki 95% wali range ke andar sach kitni baar aaya.
 
 **4. Agent sach na padh paye.**
-Agent ke liye sirf ek darwaza hai, aur jawab mein sirf public cheezein jaati hain. Seed ek salt se HMAC karke banta hai, toh private salt ke bina koi duniya dobara nahin bana sakta. Sabse zaroori baat yeh hai ki har attack ek aise server par bhi chalta hai jisme maine jaan-boojhkar wahi chhed chhoda hai. Agar suite us chhed ko na pakde toh suite hi bekaar hai. Isse pata chalta hai ki tests sach mein kuch pakadte hain. Ek kami baad mein mili jo 15 attacks mein nahin thi. Agar agent requests bhejta rahe aur jawab kabhi na padhe, toh referee hamesha ke liye atak jata tha. Ab ek watchdog timer hai aur uska test hai.
+Agent ke liye sirf ek darwaza hai, aur jawab mein sirf public cheezein jaati hain. Seed ek salt se HMAC karke banta hai, toh private salt ke bina koi duniya dobara nahin bana sakta. Sabse zaroori baat yeh hai ki har attack ek aise server par bhi chalta hai jisme jaan-boojhkar wahi chhed chhoda gaya hai. Agar suite us chhed ko na pakde toh suite hi bekaar hai. Isse pata chalta hai ki tests sach mein kuch pakadte hain. Ek kami baad mein mili jo 15 attacks mein nahin thi. Agar agent requests bhejta rahe aur jawab kabhi na padhe, toh referee hamesha ke liye atak jata tha. Ab ek watchdog timer hai aur uska test hai.
 
 **5. Oracle ko imaandari se batana.**
-Oracle ko apna seed pata hota hai, toh uski jeet ka bada hissa hindsight hai, yaani baad mein sab pata hone ka fayda. Isliye maine do kaam kiye. Usko "optimum" nahin bola, kyonki woh sirf plans ki ek family mein search karta hai. Aur results table mein ek column joda jo wahi plan ek doosre seed par chalata hai. Wahan se dikhta hai ki plan ka kitna hissa sach mein kaam ka hai aur kitna sirf hindsight hai.
+Oracle ko apna seed pata hota hai, toh uski jeet ka bada hissa hindsight hai, yaani baad mein sab pata hone ka fayda. Isliye do kaam kiye gaye. Usko "optimum" nahin bola gaya, kyonki woh sirf plans ki ek family mein search karta hai. Aur results table mein ek column hai jo wahi plan ek doosre seed par chalata hai. Wahan se dikhta hai ki plan ka kitna hissa sach mein kaam ka hai aur kitna sirf hindsight hai.
 
 ## Das sawaal jo interviewer poochega
 
@@ -62,7 +64,7 @@ Nahin. Platform ke report mein koi "badhao" wala number nahin hai. Jhukaav attri
 Dono duniya mein har insaan aur har din ke liye wahi random number use hota hai. Isse dono duniya ka fark sirf ad ki wajah se hota hai, kismat ki wajah se nahin. Isi se "is sale ko ad ne karwaya" jaisa seedha jawab milta hai.
 
 **5. Agent cheating kaise karega, aur aapne kya roka?**
-15 attacks hain. Jaise chhupe hue method bulana, aane wale dinon ka data maangna, budget ki limit todna, seed dhoondhna, samay peeche karna, aur bahut lambi line bhejna. Har attack ek chhed wale server par bhi chalta hai. Jo nahin roka woh bhi bolo: public salt ke saath koi bhi sach dobara bana sakta hai, isliye anjaan agent ke liye private salt chahiye. Windows wala process-kill code maine chalakar nahin dekha.
+15 attacks hain. Jaise chhupe hue method bulana, aane wale dinon ka data maangna, budget ki limit todna, seed dhoondhna, samay peeche karna, aur bahut lambi line bhejna. Har attack ek chhed wale server par bhi chalta hai. Jo nahin roka woh bhi bolo: public salt ke saath koi bhi sach dobara bana sakta hai, isliye anjaan agent ke liye private salt chahiye. Windows wala process-kill code abhi tak chalakar nahin dekha gaya.
 
 **6. Oracle kya hai? Kya woh sabse achha possible hai?**
 Nahin. Woh sach dekh kar plans ki ek family mein search karta hai. Yeh best possible profit ka lower bound hai. Uski jeet ka bada hissa hindsight hai. Yeh results table ke aakhri column se dikhta hai.
@@ -74,14 +76,14 @@ Nahin. Yeh sirf yeh dikhata hai ki holdout ko itne seedhe tareeke se use karna k
 Sach bolo. Yeh project Claude Code se bana hai, aur README mein yeh likha hai. Code, tests aur documents AI ne likhe. Aap wahi bolo jo aapne sach mein kiya. Jaise problem chunna, apni machine par checks chalana, code padhna, ya koi number badal kar dekhna. Jo kaam aapne nahin kiya, usko apna mat bolo. Interviewer do sawaal mein pakad lega, aur phir baaki sab par bhi shak karega. Sahi jawab kuch aisa hai: "Code AI ne likha. Mera kaam yeh samajhna tha ki kya banana hai, kaise jaanchna hai ki sahi bana, aur kahan yeh galat ho sakta hai. Woh main aapko abhi dikha sakta hoon."
 
 **9. Sabse badi kamzori kya hai?**
-Teen hain. Pehli, result maane hue numbers par tika hai, aur maine yeh nahin naapa ki number badalne par headline kitna hilta hai. Doosri, acceptance run mein har scenario ke sirf 3 seeds hain. 10 seeds wala run saath mein diya hai. Teesri, kisi asli AI model ko is par abhi tak chalaya nahin gaya. Poori list REPORT.md mein hai.
+Teen hain. Pehli, result maane hue numbers par tika hai, aur yeh naapa nahin gaya ki number badalne par headline kitna hilta hai. Doosri, acceptance run mein har scenario ke sirf 3 seeds hain. 10 seeds wala run saath mein diya hai. Teesri, kisi asli AI model ko is par abhi tak chalaya nahin gaya. Poori list REPORT.md mein hai.
 
 **10. Ek hafta aur mile toh kya karoge?**
 Pehle sensitivity study: market ke number upar-neeche karke dekhna ki headline kitna badalta hai. Phir ek asli LLM agent ko chalana aur dekhna ki woh report ke peeche bhaagta hai ya holdout kharidta hai. Phir ek behtar holdout policy banana jo kam data mein seekhe.
 
 Yeh do sawaal bhi aa sakte hain:
 
-**Yeh pehle se bane kaam se alag kaise hai?** PRIOR-ART.md kholo. Business Arena, CMO-Bench, AD-Bench, AdCraft aur DynamAuction jaise kaam hain. Mujhe koi aisa nahin mila jisme teeno cheezein ek saath hon: paisa kharch karne wala loop, jhukaav wala attribution report, aur exact causal sach. Yeh bhi bolo ki yeh meri us din ki search ka nateeja hai. Yeh daava nahin hai ki aisa kuch kahin nahin hai.
+**Yeh pehle se bane kaam se alag kaise hai?** PRIOR-ART.md kholo. Business Arena, CMO-Bench, AD-Bench, AdCraft aur DynamAuction jaise kaam hain. Search mein koi aisa nahin mila jisme teeno cheezein ek saath hon: paisa kharch karne wala loop, jhukaav wala attribution report, aur exact causal sach. Yeh bhi bolo ki yeh ek din ki search ka nateeja hai, jo PRIOR-ART.md mein likhi hai. Yeh daava nahin hai ki aisa kuch kahin nahin hai.
 
 **Determinism kaise pakka kiya?** Check 1 teen episodes ko do alag processes mein chalata hai, alag hash seed ke saath, aur log ka SHA-256 milata hai.
 
@@ -115,7 +117,8 @@ Platform ROAS wala column kaafi upar jayega. True ROAS wala column lagbhag wahin
 
 ## Interview se pehle yeh zaroor karo
 
-- Apni machine par `python verify.py --fast` aur `pytest -q` chalao. Yeh project Linux par bana aur wahin check hua hai. Windows par maine ise nahin chalaya. Agar wahan kuch toote toh error sambhal kar rakho, woh theek karna khud ek achhi kahani hai.
+- Apni machine par `python verify.py --fast` aur `pytest -q` chalao. Yeh project Linux par bana aur wahin check hua hai. Windows par ise kisi ne nahin chalaya. Agar wahan kuch toote toh error sambhal kar rakho, woh theek karna khud ek achhi kahani hai.
+- Yeh bhi chalao: `python -m adtruth.evaluate --no-oracle --check results/benchmark.json`. Yeh batata hai ki aapki machine par wahi episodes nikalte hain ya nahin jo repository mein chhape hain. Agar saare match hon toh interview mein bol sakte ho ki result aapne khud dobara banaya hai.
 - `adtruth/sim.py` aur `adtruth/session.py` ek baar poora padho. Interviewer inhi do files mein se poochega.
 - REPORT.md ka "What is weak or unknown" wala hissa yaad rakho. Apni kamzori khud batana sabse achha impression deta hai.
 - Result ko kabhi asli platform ke baare mein daava bana kar mat bolo. Hamesha bolo "is simulator mein".

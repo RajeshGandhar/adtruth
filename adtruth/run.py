@@ -34,9 +34,17 @@ KEEP = ("spend", "claimed_revenue", "platform_roas", "true_incremental_orders", 
         "true_iroas", "true_incremental_profit", "credit_gap_revenue")
 
 
+def split_command(text: str, posix: bool) -> list[str]:
+    """Split a command line. Windows paths keep their backslashes."""
+    cmd = shlex.split(text, posix=posix)
+    if not posix:        # this mode leaves the quotes on a quoted argument
+        cmd = [c[1:-1] if len(c) >= 2 and c[0] == c[-1] and c[0] in "\"'" else c for c in cmd]
+    return cmd
+
+
 def agent_command(text: str) -> list[str]:
     """Split the command. ``python`` means this interpreter; files are made absolute."""
-    cmd = shlex.split(text, posix=os.name != "nt")
+    cmd = split_command(text, posix=os.name != "nt")
     if not cmd:
         raise SystemExit("--agent is empty")
     if cmd[0] in ("python", "python3"):
@@ -138,7 +146,7 @@ def main(argv=None) -> int:
         print(f"Regret against the hindsight oracle: {rupees(sum(r['regret'] for r in rows) / n)}")
     if a.out:
         os.makedirs(os.path.dirname(a.out) or ".", exist_ok=True)
-        with open(a.out, "w", encoding="utf-8") as f:
+        with open(a.out, "w", encoding="utf-8", newline="\n") as f:
             json.dump({"agent": a.agent, "salt": "public" if not a.salt_file else "private",
                        "seeds_per_scenario": n, "episodes": rows}, f, indent=1)
         print("wrote", a.out)

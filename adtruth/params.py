@@ -103,7 +103,7 @@ class Event:
 class Scenario:
     key: str
     title: str
-    story: str
+    story: str               # for people reading results; may mention things the owner cannot know
     daily_budget: float      # rupees per day the agent may spend
     population: int          # people in the shop's market, simulated one by one
     aov: float               # average order value, rupees
@@ -115,5 +115,6 @@ class Scenario:
     track_rate: float = 0.8  # share of buyers whose orders the pixel can see
     outside_ratio: float = 4.0   # people in town outside the shop's market, per person inside it
     days: int = 30
+    brief: str = ""          # what the agent is told: only what a shop owner would know
     events: tuple = field(default_factory=tuple)
     audiences: tuple = AUDIENCES

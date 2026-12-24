@@ -25,7 +25,7 @@ I aimed for ranges that practitioners commonly quote:
 | Cost per 1,000 impressions, conversion campaigns | ₹127 to ₹250 |
 | Cost per 1,000 impressions, reach campaigns | ₹51 to ₹69 |
 | Click rate | 0.4% to 1.3% |
-| Platform ROAS, one prospecting campaign on a third of the budget | 1.6 to 21 |
+| Platform ROAS, one prospecting campaign on a third of the budget | 1.2 to 21 |
 | Platform ROAS, one retargeting campaign | 4 to 23 |
 | True incremental ROAS, same campaigns | 1.0 to 5.2 |
 | Share of impressions shown to people outside the shop's market, broad conversion campaign | 31% to 60% |

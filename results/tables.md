@@ -101,3 +101,7 @@ From `results/holdout_trials.json`: 200 seeded tests, 200 with a usable result. 
 ## budget
 
 From `results/budget_use.json`, 12 scenarios and 3 seeds each: an even split sets 40% of its budget on the two audiences that already know the shop, recent site visitors and past customers. Chase platform ROAS set 69% there and Thompson sampling on platform data 85%. Those audiences are small. Of the budget set on them, 87% was spent under an even split, 53% under Chase platform ROAS and 39% under Thompson sampling on platform data. Budgets set on the three cold audiences were spent in full by every baseline (to within 0.02%). Total spend per policy agrees with the scoreboard above.
+
+## systems
+
+No rerun has been recorded: `results/reruns/` is empty. `python -m adtruth.rerun` writes one file there for the computer it runs on.

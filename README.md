@@ -14,7 +14,7 @@ Everything here is simulated. The numbers that drive the simulator are assumptio
 
 ## Try it
 
-You need Python 3.11 or newer. It was built on Python 3.13 on Linux and checked again in a fresh clone on Python 3.11. It has not been run on Windows or macOS.
+You need Python 3.11 or newer. It was built on Python 3.13 on Linux and checked again in a fresh clone on Python 3.11. The computers it has been run on since are listed under [Run again on other computers](#run-again-on-other-computers).
 
 ```bash
 python -m venv .venv
@@ -48,6 +48,14 @@ The acceptance run is `python verify.py`, followed by `python -m adtruth.report`
 
 From `results/verify.json`: all checks passed in 162 seconds on 4 cores (Python 3.13.18, Linux x86_64).
 <!-- checks:end -->
+
+### Run again on other computers
+
+`python -m adtruth.rerun` runs the unit tests, the fast checks and the published episodes on the computer in front of you, and writes what happened to one file in `results/reruns/`. The file says what kind of system it is, never which computer or whose. Another processor or operating system can round a number differently in its last digits, so the comparison counts an episode as the same when every value agrees to within one part in a billion, and reports separately how many were identical to the last digit.
+
+<!-- systems:start -->
+No rerun has been recorded: `results/reruns/` is empty. `python -m adtruth.rerun` writes one file there for the computer it runs on.
+<!-- systems:end -->
 
 ## Results
 
@@ -218,7 +226,7 @@ Days are counted from 0. The agent is told about festivals, as a shop owner woul
 - **Per-scenario rankings are noisy.** The table under "With more seeds" shows what moves.
 - **Truth is for all ads together.** The simulator does not split caused sales by campaign.
 - **It is one stylised platform.** No bidding strategy beyond budget, audience, creative and objective, no creative generation, and people outside the shop's market never convert.
-- **Not run:** the Claude model evaluation (no API key), the CI workflow (nothing has been pushed), and anything on Windows. The CI file runs the tests and fast checks on both Linux and Windows.
+- **Not run:** the Claude model evaluation (no API key). The CI file runs the tests, the fast checks and the published episodes on Linux and Windows at every push; how those runs ended is on the repository's Actions page, not in this file.
 
 ## Threat model
 
@@ -250,6 +258,7 @@ It was checked by running it, not by reading it:
 - `pytest` covers the simulator, the API, the pipe protocol, the Gymnasium env, the MCP server and the model loop.
 - The red-team suite attacks the referee and must also catch fifteen planted holes.
 - Every result in this file sits in a marked block that `python -m adtruth.report` fills from `results/`, and a test fails if a block and the results files disagree. The scenario table repeats numbers from `adtruth/scenarios.py`, and a test checks that too.
+- `python -m adtruth.rerun` repeats the tests, the fast checks and the published episodes on another computer and records how they ended. The table under [Run again on other computers](#run-again-on-other-computers) lists every computer where that was done.
 
 [REPORT.md](REPORT.md) says what was built, what was measured, what went wrong along the way and what was left out. No person has reviewed the code line by line yet.
 

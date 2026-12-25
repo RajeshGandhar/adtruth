@@ -164,8 +164,9 @@ numbers as a table.
   replies. The fifteen attacks did not include this. It is fixed with a watchdog and
   covered by `tests/test_run.py`.
 - `protocol.serve` used POSIX-only calls. It now reads the pipe on a thread and has a
-  Windows branch for stopping the agent. The Windows branch has not been run by me; the
-  CI file runs the tests and the fast checks on Windows and Linux.
+  Windows branch for stopping the agent. The Windows branch was not run on Windows while
+  the project was being built; the CI file runs the tests and the fast checks on Windows
+  and Linux, and runs made on other computers since are recorded in `results/reruns/`.
 - A session kept a table of its own bound methods, so every session pointed at itself.
   A finished session, its simulator and its world then stayed in memory until Python's
   cycle collector happened to run, and a benchmark piled up one finished world after
@@ -183,3 +184,12 @@ numbers as a table.
   score that the leaky referee accepted, and that number comes from the random world. It
   is 11674 in the published file and was between 18652 and 31589 in seven more runs
   during the review of 25 December 2026. No document quotes it.
+- "It also runs on Windows" is a sentence nobody can check, so reruns on other computers
+  are recorded by a script. `python -m adtruth.rerun` runs the unit tests, the fast checks
+  and the published episodes, and writes one file to `results/reruns/`; the table in the
+  README is made from those files and from nothing else. The file holds the kind of
+  system, the commit and the counts. It deliberately holds no computer name, no user name
+  and no path, and a test checks that. The comparison of episodes keeps two counts
+  apart: identical to the last digit, and equal to within one part in a billion. The
+  second exists because numpy may round the last digit of a float differently on another
+  processor or operating system. An episode outside that tolerance fails the rerun.

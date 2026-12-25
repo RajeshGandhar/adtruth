@@ -195,7 +195,8 @@ After the first full results:
 - An agent that sent requests and never read the replies could stall the referee
   forever. None of the fifteen attacks tried this. Fixed with a watchdog and a test.
 - The pipe code used calls that exist only on Linux and macOS. It now has a Windows
-  branch, which has not been run on Windows.
+  branch. That branch was not run on Windows while the project was being built; where
+  the code has been run since is in the table under "Run again on other computers".
 - One scenario's story sentence disagreed with its number, and one figure in the
   calibration notes could not be reproduced (DECISIONS.md, 2 and 10).
 
@@ -230,16 +231,31 @@ After the first full results:
 - **The documents against the results.** A test fails if a marked block in README.md or
   REPORT.md differs from what `adtruth/report.py` builds from `results/`.
 
+## Run again on other computers
+
+`python -m adtruth.rerun` runs the unit tests, the fast checks and the published episodes
+on one computer and writes one file to `results/reruns/`. An episode counts as the same
+when every value agrees to within one part in a billion; the table also says how many were
+identical to the last digit.
+
+<!-- systems:start -->
+No rerun has been recorded: `results/reruns/` is empty. `python -m adtruth.rerun` writes one file there for the computer it runs on.
+<!-- systems:end -->
+
 ## What was not run
 
 - **The Claude model evaluation.** No API key was available, so `results/model_eval.json`
   says "not run". The tool loop is tested with a scripted stand-in, so its first real
   run may still surface problems.
-- **The CI workflow.** Nothing has been pushed, so it has never run on GitHub.
-- **Anything on Windows.** The encoding problems Windows would hit were reproduced on
-  Linux with an ASCII-only locale and fixed. The branch that stops an agent on Windows
-  is executed by one test that makes the code believe it is on Windows, which shows the
-  logic runs and nothing more. Windows itself has not been used.
+- **The CI workflow, while the project was being built.** Nothing had been pushed, so it
+  had never run on GitHub when this report was written. How its runs end now is on the
+  repository's Actions page.
+- **Anything but Linux, while the project was being built.** The encoding problems
+  Windows would hit were reproduced on Linux with an ASCII-only locale and fixed. The
+  branch that stops an agent on Windows is executed by one test that makes the code
+  believe it is on Windows, which shows the logic runs and nothing more. Runs made on
+  other computers since then are in the table under "Run again on other computers". A
+  system that is not in that table has not been tried.
 - **A human review.** No person has read the code line by line.
 
 ## How to reproduce
@@ -256,4 +272,5 @@ python -m adtruth.llm_agent --run                 # records "not run" without an
 python -m adtruth.report                          # chart, tables, and the blocks above
 pytest -q
 python -m adtruth.evaluate --no-oracle --check results/benchmark.json   # same episodes on your machine?
+python -m adtruth.rerun                           # tests, fast checks and episodes, with a record in results/reruns/
 ```

@@ -3,9 +3,9 @@
     python -m adtruth.report
 
 Reads results/benchmark.json, results/verify.json and results/holdout_trials.json (and
-results/benchmark_10seeds.json and results/budget_use.json when they exist). Writes results/headline.png and
-results/tables.md, and refreshes the marked blocks in README.md and REPORT.md, so every
-number shown there comes from a results file.
+results/benchmark_10seeds.json, results/budget_use.json and the files in results/reruns/ when they
+exist). Writes results/headline.png and results/tables.md, and refreshes the marked blocks in
+README.md and REPORT.md, so every number shown there comes from a results file.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from .scenarios import SCENARIOS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RES = os.path.join(ROOT, "results")
 DOCS = ("README.md", "REPORT.md")
-DOC_BLOCKS = ("headline", "checks", "results", "seeds", "holdout", "budget")
+DOC_BLOCKS = ("headline", "checks", "results", "seeds", "holdout", "budget", "systems")
 
 # Chart colours: one hue, two shades, from the palette in the dataviz notes (DECISIONS.md).
 TRUE_BLUE, CLAIM_BLUE = "#0f4a96", "#84b9f3"
@@ -269,6 +269,49 @@ def budget_block(use: dict | None, bench: dict) -> str:
     return " ".join(out) + "\n"
 
 
+def systems_block(records: list) -> str:
+    """One row for each computer where `python -m adtruth.rerun` wrote a record."""
+    if not records:
+        return ("No rerun has been recorded: `results/reruns/` is empty. `python -m adtruth.rerun` writes one file "
+                "there for the computer it runs on.\n")
+    out = ["From `results/reruns/`, one file for each computer where `python -m adtruth.rerun` was run:\n",
+           "| System | Python | Commit | Unit tests | Fast checks | Published episodes |", "|---|---|---|---|---|---|"]
+    for r in sorted(records, key=lambda r: (r["system"], r["machine"], r["python"])):
+        system = f"Windows {r['release']}" if r["system"] == "Windows" else r["system"]
+        commit = f"`{r['commit'][:7]}`" if r.get("commit") else "not known"
+        if r.get("tracked_files_changed"):
+            commit += " with local changes"
+        tests, fast, ep = r["tests"], r["fast_checks"], r["episodes"]
+        if not tests["ran"]:
+            tests_cell = "not run"
+        else:
+            tests_cell = f"{tests['passed']} passed" + (f", {tests['failed']} failed" if tests["failed"] else "")
+        fast_cell = f"{fast['passed']} of {fast['counted']} passed" if fast["ran"] else "not run"
+        n, same, close = ep["episodes"], ep["identical"], ep["within_one_part_in_a_billion"]
+        if same == n:
+            ep_cell = f"{n} of {n} identical"
+        elif close == n:
+            ep_cell = f"{same} of {n} identical, the other {n - same} within one part in a billion"
+        else:
+            ep_cell = f"{same} of {n} identical, {close - same} more within one part in a billion, {n - close} different"
+        out.append(f"| {system} {r['machine']}, {r['cpus']} cores | {r['python']} | {commit} | {tests_cell} | "
+                   f"{fast_cell} | {ep_cell} |")
+    out.append("\nA system that is not in this table has not been tried.")
+    return "\n".join(out) + "\n"
+
+
+def load_reruns() -> list:
+    folder = os.path.join(RES, "reruns")
+    if not os.path.isdir(folder):
+        return []
+    records = []
+    for name in sorted(os.listdir(folder)):
+        if name.endswith(".json"):
+            with open(os.path.join(folder, name), encoding="utf-8") as f:
+                records.append(json.load(f))
+    return records
+
+
 def fill(path: str, blocks: dict) -> list:
     """Replace the text between ``<!-- name:start -->`` and ``<!-- name:end -->`` for each block."""
     if not os.path.exists(path):
@@ -304,7 +347,8 @@ def build_blocks() -> dict:
     extra = chart_counts(bench)
     return {"headline": headline_block(bench, extra), "checks": checks_block(verify),
             "results": results_block(bench, extra), "seeds": seeds_block(bench, load("benchmark_10seeds.json")),
-            "holdout": holdout_block(trials), "budget": budget_block(load("budget_use.json"), bench)}
+            "holdout": holdout_block(trials), "budget": budget_block(load("budget_use.json"), bench),
+            "systems": systems_block(load_reruns())}
 
 
 def marked(path: str) -> dict:

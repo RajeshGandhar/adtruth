@@ -198,3 +198,6 @@ numbers as a table.
   than the computer has. A rerun on a busy computer is started that way on purpose, so
   the number would have read as a fact about the computer when it was a setting of the
   run. The table names the system, the Python version, the commit and the counts.
+- INTERVIEW.md is not kept in this repository. CLAUDE.md asks for it. It holds the owner's
+  own notes for explaining the project, and nothing the benchmark needs, so it stays with
+  the owner.

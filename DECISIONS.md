@@ -176,3 +176,10 @@ numbers as a table.
   1.12 GB, and `pytest -q` from 1.18 GB to 0.29 GB. No result changed: the 144 published
   episodes are still identical. `tests/test_memory.py` fails on the old code. This was
   found in a review on 25 December 2026, before the project had run on a Windows PC.
+- `results/redteam.json` is not the same byte for byte after another run of `verify.py`,
+  and it is not meant to be. The red team draws a fresh random salt for every attack, so
+  that no attacker can know the world in advance. The fifteen verdicts and every count
+  stay the same. One sentence does not: the planted hole for a claimed score quotes the
+  score that the leaky referee accepted, and that number comes from the random world. It
+  is 11674 in the published file and was between 18652 and 31589 in seven more runs
+  during the review of 25 December 2026. No document quotes it.

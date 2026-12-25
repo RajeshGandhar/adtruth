@@ -62,6 +62,14 @@ def _choice(v, name, options):
 
 
 class Session:
+    # API method -> the name of the method that serves it. The table lives on the class and holds
+    # names. A table of bound methods on each session points back at the session, and that loop
+    # keeps the session, its simulator and its whole world alive until the cycle collector
+    # happens to run: a benchmark then piles up one finished world after another.
+    _methods = {name: "_" + name for name in (
+        "get_account", "create_campaign", "update_campaign", "start_holdout",
+        "get_holdout", "read_report", "read_shop", "advance_day")}
+
     def __init__(self, scenario: str | Scenario, seed: int, market: Market | None = None,
                  world: World | None = None):
         """``world`` lets trusted code reuse a world it has already built for this scenario and seed."""
@@ -69,16 +77,6 @@ class Session:
         self._scn = scn
         self._sim = Simulator(world if world is not None else World(scn, seed, market))
         self._m = self._sim.world.market
-        self._methods = {
-            "get_account": self._get_account,
-            "create_campaign": self._create_campaign,
-            "update_campaign": self._update_campaign,
-            "start_holdout": self._start_holdout,
-            "get_holdout": self._get_holdout,
-            "read_report": self._read_report,
-            "read_shop": self._read_shop,
-            "advance_day": self._advance_day,
-        }
         self.calls = 0
         self.internal_errors: list[str] = []     # bugs, kept for the harness, never sent to agents
 
@@ -97,7 +95,7 @@ class Session:
         try:
             if type(method) is not str or method not in self._methods:
                 raise ApiError("unknown_method", "unknown method; allowed: " + ", ".join(self._methods))
-            return {"ok": True, "result": self._methods[method]({} if params is None else params)}
+            return {"ok": True, "result": getattr(self, self._methods[method])({} if params is None else params)}
         except ApiError as e:
             return {"ok": False, "error": {"code": e.code, "message": e.message}}
         except Exception as e:                    # a bug in this package, not the agent's fault

@@ -166,3 +166,13 @@ numbers as a table.
 - `protocol.serve` used POSIX-only calls. It now reads the pipe on a thread and has a
   Windows branch for stopping the agent. The Windows branch has not been run by me; the
   CI file runs the tests and the fast checks on Windows and Linux.
+- A session kept a table of its own bound methods, so every session pointed at itself.
+  A finished session, its simulator and its world then stayed in memory until Python's
+  cycle collector happened to run, and a benchmark piled up one finished world after
+  another. The table now lives on the class and holds names. Measured on Linux with four
+  processors, as the summed resident memory of the process tree sampled once a second:
+  `python -m adtruth.evaluate --no-oracle --workers 1 --check results/benchmark.json`
+  went from 1.86 GB to 0.29 GB, the same command with four workers from 3.01 GB to
+  1.12 GB, and `pytest -q` from 1.18 GB to 0.29 GB. No result changed: the 144 published
+  episodes are still identical. `tests/test_memory.py` fails on the old code. This was
+  found in a review on 25 December 2026, before the project had run on a Windows PC.

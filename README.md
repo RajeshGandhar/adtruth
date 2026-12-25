@@ -59,6 +59,7 @@ From `results/reruns/`, one file for each computer where `python -m adtruth.reru
 | System | Python | Commit | Unit tests | Fast checks | Published episodes |
 |---|---|---|---|---|---|
 | Linux x86_64 | 3.13.18 | `1d4cecd` | 69 passed | 6 of 6 passed | 144 of 144 identical |
+| Windows 11 AMD64 | 3.13.17 | `36984a9` | 69 passed | 6 of 6 passed | 94 of 144 identical, the other 50 within one part in a billion |
 
 A system that is not in this table has not been tried.
 <!-- systems:end -->

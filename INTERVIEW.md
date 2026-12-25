@@ -131,7 +131,9 @@ py -m venv .venv
 
 Is file mein jahan bhi command `python` se shuru hoti hai, Windows par wahan `.venv\Scripts\python` likho.
 
-Yeh project Linux par bana aur wahin check hua hai. Windows par ise abhi tak kisi ne nahin chalaya, toh pehli baar mein kuch toot sakta hai. Agar toote toh poora error copy karke rakho. Use theek karna khud interview ke liye ek achhi kahani hai.
+Yeh project Linux par bana. 25 December 2026 ko yeh ek Windows 11 PC par bhi chala, `python -m adtruth.rerun` se, aur teenon hisse pass hue: tests, fast checks aur chhape hue episodes ka milaan. Saare episodes aakhri ank tak same nahin nikle. Kuch mein farq ek arab mein ek hisse se kam hai, kyunki Windows aur Linux par numpy aakhri ank alag tarah se gol kar sakta hai. Kitne same nikle, yeh README ki "Run again on other computers" wali table mein hai, jo `results/reruns/` ki files se banti hai. Interview ke liye yeh ek achhi kahani hai: "wahi seed, do operating system, aur farq sirf aakhri ank mein".
+
+Aapke PC par kuch toote toh poora error copy karke rakho, aur `python -m adtruth.rerun` dobara chalao. Woh batata hai ki farq aakhri ank ka hai ya asli.
 
 ## Interview se pehle yeh zaroor karo
 

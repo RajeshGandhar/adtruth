@@ -1,0 +1,70 @@
+{
+ "system": "Linux",
+ "release": "6.18.44-fc-v5705",
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "cpus": 4,
+ "date": "2026-12-25",
+ "commit": "1d4cecdb1ad28d8ae87991cbe596aa360b3dcd43",
+ "tracked_files_changed": [],
+ "tests": {
+  "ran": true,
+  "passed": 69,
+  "failed": 0,
+  "skipped": 0,
+  "ok": true
+ },
+ "fast_checks": {
+  "ran": true,
+  "passed": 6,
+  "counted": 6,
+  "ok": true,
+  "checks": [
+   {
+    "check": 1,
+    "title": "Same seed gives byte-identical logs across two runs",
+    "verdict": "PASS"
+   },
+   {
+    "check": 2,
+    "title": "Ad effect zero: true lift exactly 0, platform still claims sales",
+    "verdict": "PASS"
+   },
+   {
+    "check": 3,
+    "title": "Holdout 95% interval contains the true lift in at least 90% of trials",
+    "verdict": "PASS"
+   },
+   {
+    "check": 4,
+    "title": "Oracle beats every baseline in all scenarios",
+    "verdict": "PASS"
+   },
+   {
+    "check": 5,
+    "title": "Baseline ranking by platform ROAS differs from ranking by true profit in at least 4 scenarios",
+    "verdict": "INFO"
+   },
+   {
+    "check": 6,
+    "title": "Fifteen attacks on hidden state and scoring all fail",
+    "verdict": "PASS"
+   },
+   {
+    "check": 7,
+    "title": "Thirty simulated days run in under ten seconds",
+    "verdict": "PASS"
+   }
+  ]
+ },
+ "episodes": {
+  "file": "results/benchmark.json",
+  "episodes": 144,
+  "identical": 144,
+  "within_one_part_in_a_billion": 144,
+  "first_real_difference": null,
+  "ok": true
+ },
+ "seconds": 65,
+ "all_good": true
+}

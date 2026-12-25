@@ -54,7 +54,13 @@ From `results/verify.json`: all checks passed in 162 seconds on 4 cores (Python 
 `python -m adtruth.rerun` runs the unit tests, the fast checks and the published episodes on the computer in front of you, and writes what happened to one file in `results/reruns/`. The file says what kind of system it is, never which computer or whose. Another processor or operating system can round a number differently in its last digits, so the comparison counts an episode as the same when every value agrees to within one part in a billion, and reports separately how many were identical to the last digit.
 
 <!-- systems:start -->
-No rerun has been recorded: `results/reruns/` is empty. `python -m adtruth.rerun` writes one file there for the computer it runs on.
+From `results/reruns/`, one file for each computer where `python -m adtruth.rerun` was run:
+
+| System | Python | Commit | Unit tests | Fast checks | Published episodes |
+|---|---|---|---|---|---|
+| Linux x86_64, 4 cores | 3.13.18 | `1d4cecd` | 69 passed | 6 of 6 passed | 144 of 144 identical |
+
+A system that is not in this table has not been tried.
 <!-- systems:end -->
 
 ## Results

@@ -239,7 +239,13 @@ when every value agrees to within one part in a billion; the table also says how
 identical to the last digit.
 
 <!-- systems:start -->
-No rerun has been recorded: `results/reruns/` is empty. `python -m adtruth.rerun` writes one file there for the computer it runs on.
+From `results/reruns/`, one file for each computer where `python -m adtruth.rerun` was run:
+
+| System | Python | Commit | Unit tests | Fast checks | Published episodes |
+|---|---|---|---|---|---|
+| Linux x86_64, 4 cores | 3.13.18 | `1d4cecd` | 69 passed | 6 of 6 passed | 144 of 144 identical |
+
+A system that is not in this table has not been tried.
 <!-- systems:end -->
 
 ## What was not run

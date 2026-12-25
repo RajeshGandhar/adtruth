@@ -35,7 +35,12 @@ FIELDS = ("system", "release", "machine", "python", "cpus", "date", "commit", "t
 
 
 def system_facts() -> dict:
-    """What kind of computer this is. Deliberately not its name."""
+    """What kind of computer this is. Deliberately not its name.
+
+    `cpus` is the number of processors Python was told about. PYTHON_CPU_COUNT and
+    `-X cpu_count` can make that smaller than the computer has, so the documents do not
+    print it as a fact about the computer.
+    """
     return {"system": platform.system(), "release": platform.release(), "machine": platform.machine(),
             "python": platform.python_version(), "cpus": os.cpu_count()}
 

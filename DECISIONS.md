@@ -193,3 +193,8 @@ numbers as a table.
   apart: identical to the last digit, and equal to within one part in a billion. The
   second exists because numpy may round the last digit of a float differently on another
   processor or operating system. An episode outside that tolerance fails the rerun.
+- The table of reruns does not print a processor count. The record keeps `cpus`, which is
+  what Python reported, and `PYTHON_CPU_COUNT` can make Python report fewer processors
+  than the computer has. A rerun on a busy computer is started that way on purpose, so
+  the number would have read as a fact about the computer when it was a setting of the
+  run. The table names the system, the Python version, the commit and the counts.

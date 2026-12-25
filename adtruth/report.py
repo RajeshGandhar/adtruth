@@ -294,8 +294,7 @@ def systems_block(records: list) -> str:
             ep_cell = f"{same} of {n} identical, the other {n - same} within one part in a billion"
         else:
             ep_cell = f"{same} of {n} identical, {close - same} more within one part in a billion, {n - close} different"
-        out.append(f"| {system} {r['machine']}, {r['cpus']} cores | {r['python']} | {commit} | {tests_cell} | "
-                   f"{fast_cell} | {ep_cell} |")
+        out.append(f"| {system} {r['machine']} | {r['python']} | {commit} | {tests_cell} | {fast_cell} | {ep_cell} |")
     out.append("\nA system that is not in this table has not been tried.")
     return "\n".join(out) + "\n"
 

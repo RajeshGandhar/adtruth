@@ -64,13 +64,14 @@ def test_the_table_has_one_row_for_each_record_and_says_how_close_the_episodes_w
     ])
     rows = [line for line in table.splitlines() if line.startswith("| ") and "System" not in line]
     assert rows == [
-        "| Darwin arm64, 8 cores | 3.12.4 | `89abcde` with local changes | not run | 6 of 6 passed | "
+        "| Darwin arm64 | 3.12.4 | `89abcde` with local changes | not run | 6 of 6 passed | "
         "90 of 144 identical, 50 more within one part in a billion, 4 different |",
-        "| Linux x86_64, 4 cores | 3.13.1 | `0123456` | 63 passed | 6 of 6 passed | 144 of 144 identical |",
-        "| Windows 11 AMD64, 12 cores | 3.13.17 | `0123456` | 63 passed | 6 of 6 passed | "
+        "| Linux x86_64 | 3.13.1 | `0123456` | 63 passed | 6 of 6 passed | 144 of 144 identical |",
+        "| Windows 11 AMD64 | 3.13.17 | `0123456` | 63 passed | 6 of 6 passed | "
         "94 of 144 identical, the other 50 within one part in a billion |",
     ]
     assert "has not been tried" in table
+    assert "cores" not in table       # Python can be told of fewer processors than the computer has
 
 
 def test_without_records_the_documents_say_so():

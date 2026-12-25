@@ -12,6 +12,26 @@ Across four simple budget policies, 12 simulated shops and 3 seeds each, the ad 
 
 Everything here is simulated. The numbers that drive the simulator are assumptions, listed in [DECISIONS.md](DECISIONS.md), so this result is a property of the benchmark and not a measurement of any real ad platform. What the benchmark gives you is a place where the gap is known exactly, so you can test whether an agent sees through it.
 
+## In plain words
+
+**What it does.** AdTruth plays out a month of ads for a made-up small shop. Every person in the market is simulated twice, once with the ads and once without, so the difference between the two is exactly what the ads did. It then sets that truth beside what the ad platform claims.
+
+**Who it is for**
+
+- People building AI agents that spend ad money, who need a score that cannot be won by taking credit.
+- Performance marketers and agencies who want to show why a high reported ROAS and a real profit are different things.
+- Students and researchers working on attribution and incrementality.
+
+**Why it is useful.** On a real ad account nobody can see which sales would have come anyway. Here you can, so you can watch a budget rule fail, and see why, without spending real money.
+
+**How to use it**
+
+1. **Look:** download the repository, open `web/index.html` in a browser and replay one run day by day. Nothing to install.
+2. **Run:** follow the steps under [Try it](#try-it) to play an example agent on your own computer.
+3. **Test your own agent:** any program that reads and writes JSON lines can play. See [Bring your own agent](#bring-your-own-agent).
+
+The mechanism is explained under [How it works](#how-it-works).
+
 ## Try it
 
 You need Python 3.11 or newer. It was built on Python 3.13 on Linux and checked again in a fresh clone on Python 3.11. The computers it has been run on since are listed under [Run again on other computers](#run-again-on-other-computers).
